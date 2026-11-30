@@ -86,8 +86,13 @@
 
         .layout-2col { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); align-items: start; gap: 25px; margin-bottom: 25px; }
         .layout-2col .section-card { margin-bottom: 0; min-width: 0; }
-        .layout-3col { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); align-items: stretch; gap: 25px; margin-bottom: 25px; }
-        .layout-3col .section-card { margin-bottom: 0; min-width: 0; height: 100%; display: flex; flex-direction: column; }
+        .layout-3col { display: grid; grid-template-columns: repeat(3, 1fr); align-items: stretch; gap: 25px; margin-bottom: 25px; }
+        .layout-3col > .section-card { margin-bottom: 0; min-width: 0; height: 100%; display: flex; flex-direction: column; }
+        .dialogue-box-horizontal { background: #f8fafc; padding: 22px 26px; border-radius: 8px; border: 1px solid var(--border); }
+        .dialogue-row { display: grid; grid-template-columns: 42px 1fr; gap: 10px; padding: 10px 0; border-bottom: 1px dashed var(--border); align-items: baseline; }
+        .dialogue-row:last-child { border-bottom: none; padding-bottom: 0; }
+        .dialogue-row:first-child { padding-top: 0; }
+        .dialogue-row .dialogue-trans { margin-left: 0; margin-top: 4px; }
         .layout-4col { display: grid; grid-template-columns: repeat(4, 1fr); align-items: stretch; gap: 20px; margin-bottom: 25px; }
         .layout-4col .section-card { margin-bottom: 0; min-width: 0; height: 100%; display: flex; flex-direction: column; justify-content: flex-start; padding: 20px; }
 
@@ -146,6 +151,9 @@
 
         .grammar-details { background: #f0fdf4; padding: 20px; border-radius: 8px; border: 1px solid #bbf7d0; margin-bottom: 20px; transition: all 0.3s ease; }
         .grammar-details p { margin: 8px 0; font-size: 1.05rem;}
+        .grammar-row-box { background: #f0fdf4; padding: 20px; border: 1px solid #bbf7d0; border-left: 6px solid #22c55e; border-radius: 8px; }
+        .grammar-horizontal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; align-items: stretch; }
+        .grammar-horizontal-grid .grammar-details { margin-bottom: 0; height: 100%; display: flex; flex-direction: column; }
         
         .example-list { padding-left: 0; list-style: none; margin-bottom: 20px;}
         .example-list li { padding: 12px 0; border-bottom: 1px dashed var(--border); display: flex; align-items: flex-start; gap: 12px;}
@@ -254,7 +262,7 @@
 
         @media (max-width: 1024px) {
             .layout-2col, .layout-3col, .layout-4col { grid-template-columns: 1fr; }
-            .layout-2col .section-card, .layout-3col .section-card, .layout-4col .section-card { margin-bottom: 25px; }
+            .layout-3col > .section-card, .layout-4col > .section-card { height: auto; }
         }
 
         @media (max-width: 768px) {
@@ -268,14 +276,14 @@
             .class-selector select { width: 100%; min-width: 100%; margin-bottom: 10px; }
             .controls-group { flex-direction: column; width: 100%; gap: 10px; }
             .export-btn, .toggle-jpn-btn { width: 100%; margin: 0; }
-            .expressions-grid-2col, .casestudy-people, .casestudy-2col, .speakingtest-2col { grid-template-columns: 1fr; }
+            .expressions-grid-2col, .casestudy-people, .casestudy-2col, .speakingtest-2col, .grammar-horizontal-grid { grid-template-columns: 1fr; }
             button.action-btn { width: 100%; margin-right: 0; margin-bottom: 10px; }
             .audio-controls-panel { flex-direction: column; align-items: stretch; }
             .audio-ctrl-btn { width: 100%; text-align: center; }
             .audio-controls-panel label { margin-left: 0 !important; margin-top: 10px; }
             .features-grid, .chapter-grid, .vocab-grid { grid-template-columns: 1fr; }
             .topic-card { flex-direction: column; }
-            .dialogue-box, .roleplay-box, .homework-box, .practice-container, .grammar-details { padding: 15px; }
+            .dialogue-box, .dialogue-box-horizontal, .roleplay-box, .homework-box, .practice-container, .grammar-details, .grammar-row-box { padding: 15px; }
         }
 
         @media (max-width: 480px) {
@@ -630,16 +638,20 @@
                     if (l.grammarPoints && Array.isArray(l.grammarPoints)) {
                         l.grammarPoints.forEach(g => allGrammar.push({ ...g, sourceLesson: l.title }));
                     }
-                    if (l.expressions && Array.isArray(l.expressions)) {
-                        if (l.type === 'transactional') {
-                            l.expressions.forEach(cat => {
-                                allSpeakingFunctions.push({ ...cat, sourceLesson: l.title });
-                            });
-                        } else {
-                            l.expressions.forEach(exp => {
-                                allTransitional.push({ ...exp, sourceLesson: l.title });
-                            });
+                    if (l.type === 'transactional') {
+                        if (l.expressionsA && Array.isArray(l.expressionsA)) {
+                            l.expressionsA.forEach(cat => allSpeakingFunctions.push({ ...cat, category: `[Person A] ${cat.category}`, sourceLesson: l.title }));
                         }
+                        if (l.expressionsB && Array.isArray(l.expressionsB)) {
+                            l.expressionsB.forEach(cat => allSpeakingFunctions.push({ ...cat, category: `[Person B] ${cat.category}`, sourceLesson: l.title }));
+                        }
+                        if (!l.expressionsA && !l.expressionsB && l.expressions && Array.isArray(l.expressions)) {
+                            l.expressions.forEach(cat => allSpeakingFunctions.push({ ...cat, sourceLesson: l.title }));
+                        }
+                    } else if (l.expressions && Array.isArray(l.expressions)) {
+                        l.expressions.forEach(exp => {
+                            allTransitional.push({ ...exp, sourceLesson: l.title });
+                        });
                     }
                 });
 
@@ -1172,12 +1184,16 @@
             return itemHtml;
         }
 
-        function renderGrammarPoints(lesson, wrapCard = true) {
+        function renderGrammarPoints(lesson, wrapCard = true, horizontal = false) {
             if (!lesson.grammarPoints || lesson.grammarPoints.length === 0) return "";
             let htmlStr = wrapCard ? '<div class="section-card" style="margin-bottom: 25px;">' : '';
             htmlStr += '<h3 style="color: #15803d; border-left-color: #22c55e;">Grammar Explanations</h3>';
             htmlStr += '<p class="jpn-text" style="color:var(--text-light); margin-top:0; font-size:0.95rem;">Review the detailed grammar rules and examples below.</p>';
             
+            if (horizontal) {
+                htmlStr += '<div class="grammar-row-box"><div class="grammar-horizontal-grid">';
+            }
+
             let gPoints = lesson.grammarPoints || [];
             for (let i = 0; i < gPoints.length; i++) {
                 let g = gPoints[i];
@@ -1212,6 +1228,10 @@
                     htmlStr += '<div><span class="example-text" style="font-size:1.05rem;">' + ex.eng + '</span><span class="example-trans jpn-text" style="font-size:0.9rem;">' + ex.jpn + '</span></div></li>';
                 }
                 htmlStr += '</ul></div></div></div></div>';
+            }
+
+            if (horizontal) {
+                htmlStr += '</div></div>';
             }
             
             if (wrapCard) htmlStr += '</div>';
@@ -1295,6 +1315,7 @@
             // Grammar Points Card
             html += '<div class="section-card">';
             html += '<h3>1. Grammar Points Introduced (導入された文法ポイント)</h3>';
+            html += '<p style="color:var(--text-dark); margin-top:0; margin-bottom:15px;">Choose 3 grammar points from the list below that you would like to focus on, then practice making example sentences with your teacher.</p>';
             if (data.grammarPoints.length > 0) {
                 data.grammarPoints.forEach((g, idx) => {
                     const detailId = `sum-gram-${summaryPage.chapterNum}-${idx}`;
@@ -1326,6 +1347,7 @@
             // Transitional Expressions Card
             html += '<div class="section-card" style="margin-bottom: 0;">';
             html += '<h3>2. Transitional Expressions (トランジション表現)</h3>';
+            html += '<p style="color:var(--text-dark); margin-top:0; margin-bottom:15px;">Choose 5 transitional expressions from the list below that you would like to focus on, then practice making example sentences with your teacher.</p>';
             if (data.transitionalExpressions.length > 0) {
                 html += '<ul style="list-style: none; padding-left: 0; margin: 0;">';
                 data.transitionalExpressions.forEach(exp => {
@@ -1348,6 +1370,7 @@
             // Speaking Functions Card
             html += '<div class="section-card" style="margin-bottom: 0;">';
             html += '<h3>3. Speaking Functions (スピーキング機能)</h3>';
+            html += '<p style="color:var(--text-dark); margin-top:0; margin-bottom:15px;">Choose 3 speaking functions from the list below that you would like to focus on, then practice making example sentences with your teacher.</p>';
             if (data.speakingFunctions.length > 0) {
                 data.speakingFunctions.forEach(func => {
                     html += '<div class="expression-category" style="margin-bottom: 15px;">';
@@ -1388,9 +1411,10 @@
             });
             html += '</div></div></div>';
 
-            // 5. Vocabulary Review Game (32 Random Words)
+            // 5. Vocabulary Review Test (32 Random Words)
             html += '<div class="section-card">';
-            html += '<h3>5. Vocabulary Review Game (English First)</h3>';
+            html += '<h3>5. Vocabulary Review Test</h3>';
+            html += '<p style="color:var(--text-dark); margin-top:0; margin-bottom:8px;">For each of the words below, make an example sentence to show that you know the meaning of the word and can use it correctly.</p>';
             html += '<p class="jpn-text" style="color:var(--text-light); margin-top:0;">Test yourself with 32 random words from this chapter. Click to reveal the Japanese meaning.</p>';
             html += '<div class="vocab-grid">';
             let shuffledVocab = [...data.vocab].sort(() => 0.5 - Math.random()).slice(0, 32);
@@ -1404,37 +1428,28 @@
             });
             html += '</div></div>';
 
-            // 6. Teacher Review Activities (21 blocks for 210 words)
+            // 6. Vocabulary Review Games (4 Activities)
             html += '<div class="section-card">';
-            html += '<h3>6. Teacher Review Activities</h3>';
-            html += '<p class="jpn-text" style="color:var(--text-light); margin-top:0;">Use these 21 activities with your teacher to practice the vocabulary above (10 words per activity).</p>';
+            html += '<h3>6. Vocabulary Review Games</h3>';
+            html += '<p class="jpn-text" style="color:var(--text-light); margin-top:0;">Use these 4 activities with your teacher to practice the vocabulary above (10 words per activity).</p>';
 
             const activities = [
-                { title: "Sentence Clustering", desc: "Select 3 to 5 unrelated words from your 10-word block and combine them into a single, grammatically correct sentence or short business email." },
+                { title: "Sentence Clustering", desc: "Select 3 to 5 unrelated words from your 10-word block and combine them into a single, grammatically correct story." },
                 { title: "Taboo (Definition Challenge)", desc: "The teacher points to a word. Explain the concept or give examples without using the actual word or its root until the teacher guesses it." },
-                { title: "The Elevator Pitch", desc: "You have two minutes to prepare a short pitch for a fake product or project, utilizing all 10 words in your presentation." },
-                { title: "Rapid-Fire Synonyms & Antonyms", desc: "The teacher says a word from the block. Immediately respond with a valid synonym, an antonym, or a common collocation." },
                 { title: "Scenario Roleplay", desc: "The teacher assigns a specific situation (e.g., resolving a client complaint). Have a back-and-forth conversation weaving the 10 words into the dialogue." },
-                { title: "Categorization & Justification", desc: "Group the 10 words into categories of your choosing (e.g., positive/negative) and explain your rationale to the teacher." },
-                { title: "Spot the Error", desc: "The teacher creates sentences using the words but intentionally uses 3 or 4 incorrectly. Stop the teacher, identify the error, and explain the correct usage." },
-                { title: "Yes, and... Storytelling", desc: "The teacher starts a story using the first word. Continue the narrative by adding a sentence using the second word, going back and forth." },
-                { title: "Debate Prompts", desc: "The teacher asks a controversial question. Defend your opinion while incorporating at least 5 words from the 10-word block." },
-                { title: "The Cloze Conversation", desc: "The teacher speaks naturally but deliberately leaves a 'blank' at the end of a sentence. Provide the word that best fits the blank." }
+                { title: "Yes, and... Storytelling", desc: "The teacher starts a story using the first word. Continue the narrative by adding a sentence using the second word, going back and forth." }
             ];
 
-            // Repeat the 10 activities twice plus 1 more to make 21 blocks (210 words)
-            const allActivities = [...activities, ...activities, activities[0]];
+            let shuffledGameVocab = [...data.vocab].sort(() => 0.5 - Math.random());
 
             html += '<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; width: 100%; margin-top: 20px;">';
-            allActivities.forEach((act, idx) => {
+            activities.forEach((act, idx) => {
                 const startIndex = idx * 10;
                 const endIndex = startIndex + 10;
-                const wordStart = startIndex + 1;
-                const wordChunk = data.vocab.slice(startIndex, endIndex);
-                const wordEnd = startIndex + 10;
+                const wordChunk = shuffledGameVocab.slice(startIndex, endIndex);
 
                 html += '<div style="background: #f8fafc; border: 1px solid var(--border); padding: 15px; border-radius: 8px; border-left: 4px solid var(--accent); display: flex; flex-direction: column;">';
-                html += '<h4 style="margin-top: 0; color: var(--primary); font-size: 1.05rem; margin-bottom: 8px;">Activity ' + (idx + 1) + ': ' + act.title + ' <span style="color: var(--text-light); font-size: 0.9rem;">(Words ' + wordStart + '-' + wordEnd + ')</span></h4>';
+                html += '<h4 style="margin-top: 0; color: var(--primary); font-size: 1.05rem; margin-bottom: 8px;">Activity ' + (idx + 1) + ': ' + act.title + ' <span style="color: var(--text-light); font-size: 0.9rem;">(10 Words)</span></h4>';
                 html += '<p style="margin: 0 0 12px 0; font-size: 0.95rem; color: var(--text-dark);">' + act.desc + '</p>';
                 
                 if (wordChunk.length > 0) {
@@ -1854,64 +1869,104 @@
                     html += '</ul></div></div>';
 
                 } else if (lesson.type === "transactional") {
-                    html += '<div class="layout-3col">';
-                    html += '<div class="section-card"><h3>Model Dialogue [モデル会話]</h3>';
-                    html += '<p class="jpn-text" style="color:var(--text-light); margin-top:0; font-size:0.95rem;">Read the conversation.</p><div class="dialogue-box">';
+                    // Full-width horizontal Model Dialogue above the 3 columns
+                    html += '<div class="section-card" style="margin-bottom: 25px;">';
+                    html += '<h3>Model Dialogue [モデル会話]</h3>';
+                    html += '<p class="jpn-text" style="color:var(--text-light); margin-top:0; font-size:0.95rem;">Read the conversation horizontally before practicing the speaking functions below. (下のスピーキング機能を練習する前に、会話を読みましょう。)</p>';
+                    html += '<div class="dialogue-box-horizontal">';
                     let tDiag = lesson.dialogue || [];
                     for (let i = 0; i < tDiag.length; i++) {
                         let line = tDiag[i];
-                        html += '<div class="dialogue-line"><span class="dialogue-speaker">' + line.speaker + ':</span> <span>' + line.eng + '</span>';
-                        html += ' <button class="audio-btn tts-btn" data-tts="' + prepareAudioText(line.eng) + '" style="font-size:0.9rem; padding:2px;">🔊</button>';
-                        html += '<span class="dialogue-trans jpn-text">' + line.jpn + '</span></div>';
+                        let speakerBadgeStyle = line.speaker === 'A'
+                            ? 'background:#e0e7ff; color:#4338ca; border:1px solid #c7d2fe;'
+                            : 'background:#fef3c7; color:#b45309; border:1px solid #fde68a;';
+                        html += '<div class="dialogue-row">';
+                        html += '<span style="font-weight:800; font-size:0.95rem; text-align:center; padding:2px 8px; border-radius:6px; ' + speakerBadgeStyle + '">' + line.speaker + '</span>';
+                        html += '<div style="font-size:1.08rem;">';
+                        html += '<span>' + line.eng + '</span> ';
+                        html += '<button class="audio-btn tts-btn" data-tts="' + prepareAudioText(line.eng) + '" style="font-size:0.9rem; padding:2px; vertical-align:middle;">🔊</button>';
+                        html += '<span class="dialogue-trans jpn-text">' + line.jpn + '</span>';
+                        html += '</div></div>';
                     }
                     html += '</div></div>';
 
-                    html += '<div class="section-card"><h3>Speaking Functions (スピーキング機能)</h3><div class="expressions-container" style="display:flex; flex-direction:column; gap:15px;">';
-                    let tExp = lesson.expressions || [];
-                    for (let i = 0; i < tExp.length; i++) {
-                        let exp = tExp[i];
-                        html += '<div class="expression-category" style="background: #f8fafc; padding: 15px; border-radius: 8px; border: 1px solid var(--border);">';
-                        html += '<h4 style="margin-top: 0; color: var(--primary); font-size: 1rem; border-bottom: 1px solid var(--border); padding-bottom: 8px; margin-bottom: 10px;">' + exp.category + '</h4>';
-                        html += '<ul class="expression-list" style="list-style: none; padding-left: 0; margin: 0;">';
-                        let opts = exp.options || [];
-                        for (let j = 0; j < opts.length; j++) {
-                            let opt = opts[j];
-                            const optId = `exp-opt-${i}-${j}`;
-                            html += '<li id="' + optId + '" style="display: flex; padding: 8px 0; border-bottom: 1px dashed var(--border); font-size: 0.95rem; font-weight: 500; gap: 10px; align-items: flex-start;">';
-                            html += '<input type="checkbox" onchange="toggleComplete(this, \'' + optId + '\')">';
-                            html += '<div style="display: flex; justify-content: space-between; align-items: flex-start; width: 100%;"><div>';
-                            let optEng = typeof opt === 'string' ? opt : opt.eng;
-                            html += '<span style="display: block; color: var(--text-dark);">' + optEng + '</span>';
-                            if (typeof opt === 'object' && opt.jpn) html += '<span class="jpn-text" style="display: block; font-size: 0.85rem; color: var(--text-light); font-weight: normal; margin-top: 2px;">' + opt.jpn + '</span>';
-                            html += '</div><button class="audio-btn tts-btn" data-tts="' + prepareAudioText(optEng) + '" style="font-size:0.8rem; padding:2px; margin-left: 8px;">🔊</button></div></li>';
+                    // Helper to render 4 speaking functions for Person A or Person B
+                    const renderFunctionColumn = (title, subtitleEng, subtitleJpn, expArray, prefix, themeBg, themeBorder, headerColor) => {
+                        let colHtml = '<div class="section-card" style="background:' + themeBg + '; border:1px solid ' + themeBorder + ';">';
+                        colHtml += '<h3 style="color:' + headerColor + '; border-left-color:' + headerColor + ';">' + title + '</h3>';
+                        colHtml += '<p style="color:' + headerColor + '; font-weight:700; margin-top:0; margin-bottom:4px; font-size:0.95rem;">' + subtitleEng + '</p>';
+                        colHtml += '<p class="jpn-text" style="color:var(--text-light); margin-top:0; font-size:0.85rem;">' + subtitleJpn + '</p>';
+                        colHtml += '<div class="expressions-container" style="display:flex; flex-direction:column; gap:15px; margin-top:10px; flex:1;">';
+                        for (let i = 0; i < expArray.length; i++) {
+                            let exp = expArray[i];
+                            colHtml += '<div class="expression-category" style="background: #ffffff; padding: 15px; border-radius: 8px; border: 1px solid ' + themeBorder + '; flex: 1; display: flex; flex-direction: column;">';
+                            colHtml += '<h4 style="margin-top: 0; color: ' + headerColor + '; font-size: 1rem; border-bottom: 1px solid var(--border); padding-bottom: 8px; margin-bottom: 10px;">' + exp.category + '</h4>';
+                            colHtml += '<ul class="expression-list" style="list-style: none; padding-left: 0; margin: 0;">';
+                            let opts = exp.options || [];
+                            for (let j = 0; j < opts.length; j++) {
+                                let opt = opts[j];
+                                const optId = `exp-opt-${lesson.id}-${prefix}-${i}-${j}`;
+                                colHtml += '<li id="' + optId + '" style="display: flex; padding: 8px 0; border-bottom: 1px dashed var(--border); font-size: 0.95rem; font-weight: 500; gap: 10px; align-items: flex-start;">';
+                                colHtml += '<input type="checkbox" onchange="toggleComplete(this, \'' + optId + '\')">';
+                                colHtml += '<div style="display: flex; justify-content: space-between; align-items: flex-start; width: 100%;"><div>';
+                                let optEng = typeof opt === 'string' ? opt : opt.eng;
+                                colHtml += '<span style="display: block; color: var(--text-dark);">' + optEng + '</span>';
+                                if (typeof opt === 'object' && opt.jpn) {
+                                    colHtml += '<span class="jpn-text" style="display: block; font-size: 0.85rem; color: var(--text-light); font-weight: normal; margin-top: 2px;">' + opt.jpn + '</span>';
+                                }
+                                colHtml += '</div><button class="audio-btn tts-btn" data-tts="' + prepareAudioText(optEng) + '" style="font-size:0.8rem; padding:2px; margin-left: 8px;">🔊</button></div></li>';
+                            }
+                            colHtml += '</ul></div>';
                         }
-                        html += '</ul></div>';
-                    }
-                    html += '</div></div>';
+                        colHtml += '</div></div>';
+                        return colHtml;
+                    };
 
-                    html += '<div style="display: flex; flex-direction: column; gap: 25px;">';
-                    html += '<div class="section-card" style="margin-bottom: 0;"><h3>Dialogue Structure</h3>';
-                    html += '<p class="jpn-text" style="color:var(--text-light); margin-top:0; font-size:0.95rem;">Conversational skeleton</p>';
-                    html += '<div style="background: #f8fafc; padding: 15px; border-radius: 8px; border: 1px solid var(--border); border-left: 4px solid var(--primary);">';
+                    // Fallback split if any lesson still uses legacy `expressions`
+                    let expA = lesson.expressionsA || (lesson.expressions ? lesson.expressions.slice(0, 4) : []);
+                    let expB = lesson.expressionsB || (lesson.expressions ? lesson.expressions.slice(4, 8) : []);
+
+                    // Equal-Height 3-Column Grid: Col 1 = Person A, Col 2 = Person B, Col 3 = Dialogue Structure
+                    html += '<div class="layout-3col">';
+                    html += renderFunctionColumn(
+                        'Person A: Speaking Functions',
+                        '4 functions for Person A (話者Aの4つの表現機能)',
+                        'ロールプレイでPerson Aを担当する際に使ってみましょう。',
+                        expA, 'A', '#eef2ff', '#c7d2fe', '#4338ca'
+                    );
+                    html += renderFunctionColumn(
+                        'Person B: Speaking Functions',
+                        '4 functions for Person B (話者Bの4つの表現機能)',
+                        'ロールプレイでPerson Bを担当する際に使ってみましょう。',
+                        expB, 'B', '#fffbeb', '#fde68a', '#b45309'
+                    );
+
+                    // Column 3: Dialogue Structure (Direct .section-card child so height matches Columns 1 & 2)
+                    html += '<div class="section-card">';
+                    html += '<h3>Dialogue Structure (会話の構成)</h3>';
+                    html += '<p style="color:var(--primary); font-weight:700; margin-top:0; margin-bottom:4px; font-size:0.95rem;">Conversational skeleton (会話の流れ)</p>';
+                    html += '<p class="jpn-text" style="color:var(--text-light); margin-top:0; font-size:0.85rem;">ロールプレイでの会話全体の流れを確認しましょう。</p>';
+                    html += '<div style="background: #f8fafc; padding: 18px; border-radius: 8px; border: 1px solid var(--border); border-left: 4px solid var(--primary); margin-top: 10px; flex: 1; display: flex; flex-direction: column; justify-content: space-between;">';
                     let ds = lesson.dialogueStructure || [];
                     for (let i = 0; i < ds.length; i++) {
                         let step = ds[i];
-                        let indentStyle = step.indent ? 'margin-left: 20px; border-left: 2px solid var(--accent); padding-left: 10px;' : 'margin-top: 10px; font-weight: 600;';
-                        html += '<div style="margin-bottom: 8px; ' + indentStyle + '">';
-                        let prefix = step.indent ? '> ' : '';
+                        let indentStyle = step.indent
+                            ? 'margin-left: 20px; border-left: 2px solid var(--accent); padding-left: 10px;'
+                            : (i === 0 ? 'font-weight: 600;' : 'margin-top: 6px; font-weight: 600;');
+                        html += '<div style="margin-bottom: 6px; ' + indentStyle + '">';
+                        let prefix = step.indent ? 'B: ' : 'A: ';
                         html += '<span style="color: var(--text-dark); font-size: 0.95rem;">' + prefix + step.eng + '</span>';
                         html += '<span class="jpn-text" style="display: block; font-size: 0.85rem; color: var(--text-light);">' + step.jpn + '</span>';
                         html += '</div>';
                     }
-                    html += '</div></div>';
-                    
-                    let grammarHtml = renderGrammarPoints(lesson, true);
-                    grammarHtml = grammarHtml.replace('margin-bottom: 25px;', 'margin-bottom: 0;'); 
-                    html += grammarHtml;
-                    html += '</div></div>'; 
+                    html += '</div></div></div>';
                 }
 
                 html += renderInteractiveGrammar(lesson);
+
+                if (lesson.type === "transactional") {
+                    html += renderGrammarPoints(lesson, true, true);
+                }
             }
 
             if (lesson.roleplay && lesson.type !== "casestudy") {
