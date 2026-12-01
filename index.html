@@ -202,10 +202,232 @@
         .grammar-box, .expression-box { background: #f0fdf4; padding: 15px; border-radius: 8px; border: 1px solid #bbf7d0; margin-bottom: 15px; transition: all 0.3s ease; }
         .expression-box { background: #eff6ff; border-color: var(--primary-light); }
 
+        /* --- CASE STUDY BANNER & PEOPLE CARDS --- */
+        .casestudy-banner-wrapper {
+            width: 100%;
+            margin-bottom: 25px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            border: 1px solid var(--border);
+            background: #ffffff;
+        }
+        .casestudy-banner-img {
+            width: 100%;
+            max-height: 280px;
+            object-fit: cover;
+            display: block;
+        }
+
         .casestudy-people { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 25px; }
-        .person-card { background: #f8fafc; border-radius: 8px; padding: 20px; border: 1px solid var(--border); border-left: 5px solid var(--primary-light); box-shadow: 0 4px 6px rgba(0,0,0,0.02); }
+        .person-card {
+            background: #f8fafc; border-radius: 12px; padding: 20px; border: 1px solid var(--border);
+            border-left: 5px solid var(--primary-light); box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            display: flex; flex-direction: column;
+        }
         .person-card h4 { margin-top: 0; color: var(--primary); font-size: 1.15rem; border-bottom: 1px solid var(--border); padding-bottom: 8px; margin-bottom: 12px; }
         .person-card p { margin-top: 0; }
+
+        /* --- FULL-PAGE 4-SLIDE PRESENTATION DECK (CASE STUDY) --- */
+        .presentation-deck-wrapper {
+            width: 100vw;
+            position: relative;
+            left: 50%;
+            right: 50%;
+            margin-left: -50vw;
+            margin-right: -50vw;
+            background: #e2e8f0;
+            border-top: 4px solid var(--primary);
+            border-bottom: 4px solid var(--primary);
+            padding: 28px 32px 36px;
+            margin-top: 10px;
+            margin-bottom: 30px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .deck-toolbar {
+            max-width: 1600px;
+            width: 100%;
+            margin: 0 auto 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .deck-toolbar-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--text-dark);
+        }
+
+        .deck-toolbar-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .deck-btn {
+            background: white;
+            color: var(--text-dark);
+            border: 1px solid #cbd5e1;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+        }
+
+        .deck-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            transform: translateY(-1px);
+        }
+
+        .deck-btn.primary {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .deck-btn.primary:hover {
+            background: #4338ca;
+            color: white;
+        }
+
+        .slides-grid {
+            max-width: 1600px;
+            width: 100%;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            flex: 1;
+        }
+
+        .slide-card {
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12), 0 0 0 1px rgba(15, 23, 42, 0.06);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            aspect-ratio: 16 / 9;
+            min-height: 360px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .slide-card:focus-within {
+            box-shadow: 0 16px 34px rgba(79, 70, 229, 0.2), 0 0 0 2px var(--primary);
+        }
+
+        .slide-top-accent {
+            height: 8px;
+            width: 100%;
+            flex-shrink: 0;
+        }
+        .slide-1 .slide-top-accent { background: linear-gradient(90deg, #4f46e5, #818cf8); }
+        .slide-2 .slide-top-accent { background: linear-gradient(90deg, #ef4444, #f87171); }
+        .slide-3 .slide-top-accent { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
+        .slide-4 .slide-top-accent { background: linear-gradient(90deg, #10b981, #34d399); }
+
+        .slide-header {
+            padding: 18px 24px 12px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #fafbfc;
+            flex-shrink: 0;
+        }
+
+        .slide-title-group {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+        }
+
+        .slide-number {
+            font-size: 0.85rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            padding: 3px 9px;
+            border-radius: 6px;
+            color: white;
+        }
+        .slide-1 .slide-number { background: #4f46e5; }
+        .slide-2 .slide-number { background: #ef4444; }
+        .slide-3 .slide-number { background: #f59e0b; }
+        .slide-4 .slide-number { background: #10b981; }
+
+        .slide-heading {
+            margin: 0;
+            font-size: 1.45rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            border: none;
+            padding: 0;
+        }
+
+        .slide-jpn-label {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            font-weight: 600;
+        }
+
+        .slide-meta {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            font-weight: 600;
+        }
+
+        .slide-body {
+            flex: 1;
+            padding: 16px 24px 20px;
+            display: flex;
+            flex-direction: column;
+            background: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 20px 20px;
+            background-color: #ffffff;
+        }
+
+        .slide-textarea {
+            width: 100%;
+            height: 100%;
+            flex: 1;
+            border: 1.5px dashed #cbd5e1;
+            border-radius: 8px;
+            padding: 14px 16px;
+            font-family: inherit;
+            font-size: 1.05rem;
+            line-height: 1.65;
+            color: var(--text-dark);
+            background: rgba(255, 255, 255, 0.92);
+            resize: none;
+            outline: none;
+            transition: border-color 0.2s, background 0.2s;
+        }
+
+        .slide-textarea:focus {
+            border-style: solid;
+            border-color: var(--primary);
+            background: #ffffff;
+        }
+
+        .slide-textarea::placeholder {
+            color: #94a3b8;
+            font-style: italic;
+        }
 
         .casestudy-2col, .speakingtest-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
         .speech-prompt-card { background: #fefce8; border: 1px solid #fef08a; border-radius: 8px; padding: 20px; }
@@ -263,6 +485,8 @@
         @media (max-width: 1024px) {
             .layout-2col, .layout-3col, .layout-4col { grid-template-columns: 1fr; }
             .layout-3col > .section-card, .layout-4col > .section-card { height: auto; }
+            .slides-grid { grid-template-columns: 1fr; }
+            .slide-card { aspect-ratio: auto; min-height: 300px; }
         }
 
         @media (max-width: 768px) {
@@ -271,6 +495,7 @@
             .hero-subtitle { font-size: 1rem; margin-bottom: 0; }
             .container { margin-top: -15px; }
             .section-card { padding: 20px 15px; }
+            .presentation-deck-wrapper { padding: 20px 15px 28px; }
             .class-selector { flex-direction: column; align-items: stretch; padding: 15px; gap: 10px; }
             .class-selector label { margin-bottom: 0px; }
             .class-selector select { width: 100%; min-width: 100%; margin-bottom: 10px; }
@@ -606,11 +831,18 @@
     </div>
 
     <script src="B1curriculum.js"></script>
-    <script>
+
+<script>
         let currentMp3Audio = null;
         let speakTimerInterval = null;
         let topicAudio = null;
         let displayCurriculum = [];
+
+        function getChapterBannerFilename(chapterStr) {
+            const match = chapterStr ? chapterStr.match(/Chapter\s*(\d+)/i) : null;
+            const chNum = match ? String(parseInt(match[1], 10)).padStart(2, '0') : '02';
+            return 'case study banner ch' + chNum + '.jpg';
+        }
 
         function buildDisplayCurriculum() {
             displayCurriculum = [];
@@ -1098,6 +1330,66 @@
             link.href = URL.createObjectURL(blob); link.download = "Anki_Lesson_" + item.id + ".txt"; link.click();
         }
 
+        /* --- PRESENTATION SLIDE NOTES HELPERS --- */
+        function saveSlideNote(lessonId, slideIndex) {
+            const textarea = document.getElementById(`slide-note-${lessonId}-${slideIndex}`);
+            const counter = document.getElementById(`slide-count-${lessonId}-${slideIndex}`);
+            if (!textarea) return;
+            const text = textarea.value;
+            try {
+                localStorage.setItem(`b1_casestudy_${lessonId}_slide_${slideIndex}`, text);
+            } catch (e) {}
+            if (counter) {
+                const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+                counter.textContent = `${words} ${words === 1 ? 'word' : 'words'}`;
+            }
+        }
+
+        function loadSavedSlideNotes(lessonId) {
+            for (let i = 1; i <= 4; i++) {
+                const textarea = document.getElementById(`slide-note-${lessonId}-${i}`);
+                if (textarea) {
+                    try {
+                        const saved = localStorage.getItem(`b1_casestudy_${lessonId}_slide_${i}`);
+                        if (saved !== null) {
+                            textarea.value = saved;
+                        }
+                    } catch (e) {}
+                    saveSlideNote(lessonId, i);
+                }
+            }
+        }
+
+        function copyAllSlides(lessonId) {
+            const titles = ['1. Outline', '2. Problem', '3. Causes', '4. Solutions'];
+            let output = [];
+            for (let i = 1; i <= 4; i++) {
+                const textarea = document.getElementById(`slide-note-${lessonId}-${i}`);
+                const val = textarea && textarea.value.trim() ? textarea.value.trim() : '(No notes)';
+                output.push(`=== Slide ${titles[i - 1]} ===\n${val}`);
+            }
+            const fullText = output.join('\n\n');
+            navigator.clipboard.writeText(fullText).then(() => {
+                const btn = document.getElementById(`copy-slides-btn-${lessonId}`);
+                if (btn) {
+                    const orig = btn.innerText;
+                    btn.innerText = '✓ Copied!';
+                    setTimeout(() => { btn.innerText = orig; }, 2000);
+                }
+            });
+        }
+
+        function clearAllSlides(lessonId) {
+            if (!confirm('Clear all notes across the 4 presentation slides?')) return;
+            for (let i = 1; i <= 4; i++) {
+                const textarea = document.getElementById(`slide-note-${lessonId}-${i}`);
+                if (textarea) {
+                    textarea.value = '';
+                    saveSlideNote(lessonId, i);
+                }
+            }
+        }
+
         function initApp() {
             if (localStorage.getItem('b1_hide_jpn') === 'true') {
                 document.body.classList.add('hide-jpn');
@@ -1539,6 +1831,9 @@
                 if (heroEl) heroEl.style.backgroundImage = "url('header-" + lesson.id + ".jpg')";
                 
                 renderLesson(lesson, index, displayCurriculum);
+                if (lesson.type === "casestudy") {
+                    loadSavedSlideNotes(lesson.id);
+                }
                 loadCheckboxState(lesson.id);
             } catch (error) {
                 document.getElementById("lessonContent").innerHTML = "<p style='color: red; padding: 20px;'><strong>Error rendering lesson:</strong> " + error.message + "<br>Please check your B1curriculum.js for typos or missing arrays.</p>";
@@ -1708,6 +2003,12 @@
                 if (lesson.topicIntroduction) html += renderTopicIntroduction(lesson);
                 html += renderPronunciation(lesson);
 
+                /* --- CASE STUDY BANNER DIRECTLY ABOVE SITUATION (case study banner chXX.jpg) --- */
+                const csBannerSrc = lesson.banner || getChapterBannerFilename(lesson.chapter);
+                html += '<div class="casestudy-banner-wrapper">';
+                html += '<img src="' + csBannerSrc + '" alt="Case Study Banner" class="casestudy-banner-img" onerror="this.onerror=null; this.src=\'case study banner 2.jpg\';">';
+                html += '</div>';
+
                 html += '<div class="section-card"><h3>Situation (状況)</h3>';
                 html += '<p style="font-size:1.1rem; color:var(--text-dark); font-weight:500;">' + lesson.situation.eng;
                 html += ' <button class="audio-btn tts-btn" data-tts="' + prepareAudioText(lesson.situation.eng) + '" style="font-size:1rem; padding:2px;">🔊</button></p>';
@@ -1743,6 +2044,42 @@
                 
                 html += renderInteractiveGrammar(lesson);
                 html += '<div class="section-card"><h3>Role-Play Prompt (ロールプレイ)</h3><div class="roleplay-box"><p>' + lesson.roleplay + '</p></div></div>';
+
+                /* --- 4 FULL-PAGE PRESENTATION SLIDES BELOW ROLEPLAY PROMPT --- */
+                const slideConfigs = [
+                    { num: '01', title: 'Outline', jpn: '概要・構成', placeholder: 'Write your presentation outline and key agenda points here...' },
+                    { num: '02', title: 'Problem', jpn: '問題点', placeholder: 'Summarize the core problem or issue from the case study...' },
+                    { num: '03', title: 'Causes', jpn: '原因', placeholder: 'List the root causes and contributing factors...' },
+                    { num: '04', title: 'Solutions', jpn: '解決策', placeholder: 'Propose actionable solutions and next steps...' }
+                ];
+
+                html += '<section class="presentation-deck-wrapper" aria-label="Presentation Slides Workspace">';
+                html += '<div class="deck-toolbar">';
+                html += '<div class="deck-toolbar-title">📊 Presentation Slides <span class="jpn-text" style="font-size: 0.95rem; font-weight: 600; color: var(--text-light);">(プレゼンテーション・スライドメモ)</span></div>';
+                html += '<div class="deck-toolbar-actions">';
+                html += '<button type="button" class="deck-btn primary" id="copy-slides-btn-' + lesson.id + '" onclick="copyAllSlides(\'' + lesson.id + '\')">📋 Copy All Notes</button>';
+                html += '<button type="button" class="deck-btn" onclick="clearAllSlides(\'' + lesson.id + '\')">🗑️ Clear Slides</button>';
+                html += '</div></div>';
+
+                html += '<div class="slides-grid">';
+                for (let s = 0; s < slideConfigs.length; s++) {
+                    const sc = slideConfigs[s];
+                    const slideIdx = s + 1;
+                    html += '<div class="slide-card slide-' + slideIdx + '">';
+                    html += '<div class="slide-top-accent"></div>';
+                    html += '<div class="slide-header">';
+                    html += '<div class="slide-title-group">';
+                    html += '<span class="slide-number">SLIDE ' + sc.num + '</span>';
+                    html += '<h4 class="slide-heading">' + sc.title + '</h4>';
+                    html += '<span class="slide-jpn-label jpn-text">(' + sc.jpn + ')</span>';
+                    html += '</div>';
+                    html += '<span class="slide-meta" id="slide-count-' + lesson.id + '-' + slideIdx + '">0 words</span>';
+                    html += '</div>';
+                    html += '<div class="slide-body">';
+                    html += '<textarea class="slide-textarea" id="slide-note-' + lesson.id + '-' + slideIdx + '" placeholder="' + sc.placeholder + '" oninput="saveSlideNote(\'' + lesson.id + '\', ' + slideIdx + ')"></textarea>';
+                    html += '</div></div>';
+                }
+                html += '</div></section>';
 
             } else {
                 html += '<div class="section-card"><h3>Target Vocabulary</h3>';
@@ -1786,7 +2123,7 @@
                             html += '<input type="checkbox" onchange="toggleComplete(this, \'' + topicCardId + '\')">';
                             html += '<div style="width: 100%;">';
                             html += '<div style="font-weight: bold; color: var(--text-dark); font-size: 1.05rem;">' + t.theme + '</div>';
-                            html += '<div class="jpn-text" style="font-size: 0.85rem; color: var(--text-light); margin-bottom: 10px;">' + t.themeJpn + '</div>';
+                            html += '<div class="jpn-text" style="font-size: 0.85rem; color:var(--text-light); margin-bottom: 10px;">' + t.themeJpn + '</div>';
                             html += '<ul style="margin: 0; padding-left: 18px; list-style: disc; font-size: 0.95rem; color: var(--text-dark);">';
                             t.sub.forEach((s) => {
                                 html += '<li style="margin-bottom: 6px;">';
