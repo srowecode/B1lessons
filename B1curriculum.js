@@ -143,12 +143,12 @@ const b1Curriculum = [
 { eng: "Settle in", jpn: "落ち着く・慣れる（句動詞）", formality: "Neutral expression", exEng: "Give the guests a few minutes to settle in before starting the presentation.", exJpn: "プレゼンを始める前に、ゲストが落ち着く時間を数分取りましょう。" },																																									
         ],
         dialogue: [
-            { speaker: "A", eng: "<span class='swappable'>Welcome to our headquarters in Azabudai Hills!</span> Please, do come in and make yourself comfortable.", jpn: "麻布台ヒルズの本社へようこそ！どうぞ、お入りになっておくつろぎください。" },
-            { speaker: "B", eng: "Thank you so much. <span class='swappable'>The view from up here is absolutely incredible.</span> It's a pleasure to finally be here.", jpn: "本当にありがとうございます。ここからの景色は本当に信じられません。ついにここに来られて光栄です。" },
+            { speaker: "A", eng: "Hi! <span class='swappable'>Thank you for coming. </span> Welcome to our headquarters in Azabudai Hills! Please, come in.", jpn: "こんにちは。お越しいただきありがとうございます。麻布台ヒルズの本社へようこそ！どうぞ、お入りになっておくつろぎください。" },
+            { speaker: "B", eng: "Thank you so much. <span class='swappable'>The view from up here is absolutely incredible.</span>", jpn: "本当にありがとうございます。ここからの景色は本当に信じられません。" },
             { speaker: "A", eng: "How was your journey from the hotel? <span class='swappable'>Did you have any trouble finding the building?</span>", jpn: "ホテルからの道中はいかがでしたか？建物を見つけるのに苦労はしませんでしたか？" },
             { speaker: "B", eng: "<span class='swappable'>Not at all, the directions you sent were perfect. It was a very smooth trip.</span>", jpn: "全く問題ありません、送っていただいた道案内が完璧でした。とてもスムーズな道のりでした。" },
             { speaker: "A", eng: "Let me take your coat and bag for you. <span class='swappable'>Can I get you something to drink before we start?</span>", jpn: "コートとバッグをお預かりします。始める前に何かお飲み物をお持ちしましょうか？" },
-            { speaker: "B", eng: "<span class='swappable'>I would love some coffee, thank you. </span>I really appreciate your hospitality.", jpn: "コーヒーをいただけると嬉しいです、ありがとうございます。あなたのおもてなしに本当に感謝しています。" },
+            { speaker: "B", eng: "<span class='swappable'>I would love some coffee, thank you. </span>", jpn: "コーヒーをいただけると嬉しいです、ありがとうございます。" },
             { speaker: "A", eng: "Of course, I'll have that brought right in. Would you like the guest Wi-Fi details to set up your laptop for the presentation?", jpn: "もちろんです、すぐにお持ちします。プレゼンテーションに向けてノートパソコンを設定するための、ゲスト用Wi-Fiの詳細をご希望ですか？" },
             { speaker: "B", eng: "Yes, please. That would be very helpful so I can get my slides ready.", jpn: "はい、お願いします。スライドの準備ができるので大変助かります。" },
             { speaker: "A", eng: "Great. While you set up, let me introduce you to our lead developer</span>, who will be joining us today.", jpn: "素晴らしい。準備をされている間に、本日参加する私たちのリード開発者を紹介させてください。" },
@@ -157,7 +157,7 @@ const b1Curriculum = [
             { speaker: "B", eng: "<span class='swappable'>Yes, I am all set and ready to begin.</span>", jpn: "はい、準備はすべて整っており、始めることができます。" }
         ],
         dialogueStructure: [
-            { eng: "Greet + Welcome to headquarters", jpn: "挨拶 ＋ 本社へ歓迎する", indent: false },
+            { eng: "Greet + Thank + Welcome + Invite in", jpn: "挨拶 + 感謝 + 歓迎 + 招待", indent: false },
             { eng: "Express gratitude + Compliment the office", jpn: "感謝を伝える ＋ オフィスを褒める", indent: true },
             { eng: "Ask about the journey and finding the building", jpn: "道中や建物の見つけやすさについて尋ねる", indent: false },
             { eng: "Answer positively", jpn: "肯定的に答える", indent: true },
