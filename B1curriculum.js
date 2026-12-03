@@ -68,13 +68,6 @@ const b1Curriculum = [
                 ]
             }
         ],
-        expressions: [
-            { eng: "Actually", jpn: "実は / 実際には", exampleEng: "Actually, I feel quite excited when I meet new people at a business event.", exampleJpn: "実は、ビジネスイベントで新しい人に会うとかなりワクワクします。" },
-            { eng: "After all", jpn: "結局のところ / 何しろ〜だから", exampleEng: "It is difficult to talk to a complete stranger because, after all, you don't know their interests.", exampleJpn: "全く見知らぬ人と話すのが難しいのは、何しろ相手の興味がわからないからです。" },
-            { eng: "In my opinion", jpn: "私の意見では", exampleEng: "In my opinion, the best topic to discuss is recent industry news.", exampleJpn: "私の意見では、最初に話すのに最適な話題は最近の業界ニュースです。" },
-            { eng: "For instance", jpn: "例えば", exampleEng: "Body language is important for making a good first impression; for instance, a firm handshake shows confidence.", exampleJpn: "良い第一印象を与えるためにボディーランゲージは重要です。例えば、しっかりとした握手は自信を示します。" },
-            { eng: "To sum up", jpn: "要約すると", exampleEng: "To sum up, I usually introduce myself to a new colleague by smiling and stating my role clearly.", exampleJpn: "要約すると、新しい同僚には普段、笑顔で自分の役割を明確に述べることで自己紹介します。" }
-        ],
         homework: {
             vocab: [
 { eng: "Feel awkward", jpn: "気まずく感じる", formality: "Casual expression", exEng: "I always feel awkward standing alone at a party.", exJpn: "パーティーで一人で立っていると、いつも気まずく感じます。" },																									
@@ -392,13 +385,6 @@ const b1Curriculum = [
                 ]
             }
         ],
-        expressions: [
-            { eng: "Additionally", jpn: "さらに / 加えて", exampleEng: "Their attitude influences my first impression. Additionally, their professional clothes are very important.", exampleJpn: "彼らの態度が第一印象に影響します。さらに、プロフェッショナルな服装も非常に重要です。" },
-            { eng: "In contrast", jpn: "対照的に", exampleEng: "Expressive people are easy to trust. In contrast, quiet people sometimes seem secretive.", exampleJpn: "表現力豊かな人は信頼しやすいです。対照的に、静かな人は時々秘密主義に見えます。" },
-            { eng: "Generally speaking", jpn: "一般的に言えば", exampleEng: "Generally speaking, a person's appearance does not always accurately reflect their personality.", exampleJpn: "一般的に言えば、人の外見は必ずしもその人の性格を正確に反映するわけではありません。" },
-            { eng: "As a rule", jpn: "原則として / 一般的に", exampleEng: "As a rule, a professional dress code makes the workplace atmosphere more serious.", exampleJpn: "原則として、プロフェッショナルな服装規定は職場の雰囲気をより真面目なものにします。" },
-            { eng: "Overall", jpn: "全体的に", exampleEng: "Overall, a sincere smile and excellent posture make a person seem approachable to me.", exampleJpn: "全体的に、誠実な笑顔と素晴らしい姿勢が、その人を私にとって親しみやすく見せます。" }
-        ],
         homework: {
             vocab: [
 { eng: "Show up late", jpn: "遅刻して現れる（句動詞）", formality: "Casual expression", exEng: "Showing up late to a job interview creates a terrible impression.", exJpn: "就職面接に遅刻すると、最悪の印象を与えてしまいます。" },																									
@@ -697,13 +683,6 @@ const b1Curriculum = [
                     { eng: "She is rarely late for morning meetings.", jpn: "彼女が朝の会議に遅れることはめったにありません。" }
                 ]
             }
-        ],
-        expressions: [
-            { eng: "Specifically", jpn: "具体的に言うと", exampleEng: "To resolve tension, you should talk directly. Specifically, a face-to-face meeting is the best way.", exampleJpn: "緊張を解決するには、直接話すべきです。具体的に言うと、対面での会議が最良の方法です。" },
-            { eng: "Ordinarily", jpn: "普通は / 通常は", exampleEng: "Ordinarily, I collaborate with colleagues from different departments twice a week.", exampleJpn: "普通は、週に2回、異なる部署の同僚と協力します。" },
-            { eng: "Due to", jpn: "〜が原因で / 〜のために", exampleEng: "I often feel stressed due to a lack of communication from my manager.", exampleJpn: "マネージャーからのコミュニケーション不足のために、よくストレスを感じます。" },
-            { eng: "At the same time", jpn: "同時に", exampleEng: "Companies should encourage socializing, but at the same time, they must respect personal time.", exampleJpn: "企業は交流を奨励すべきですが、同時に個人の時間を尊重しなければなりません。" },
-            { eng: "To be honest", jpn: "正直に言うと", exampleEng: "To be honest, I think it is very difficult to be close friends with your manager.", exampleJpn: "正直に言うと、マネージャーと親友になるのは非常に難しいと思います。" }
         ],
         homework: {
             vocab: [
@@ -1041,13 +1020,6 @@ const b1Curriculum = [
                     { eng: "The plot was too complicated to understand.", jpn: "ストーリーが複雑すぎて理解できませんでした。" }
                 ]
             }
-        ],
-        expressions: [
-            { eng: "In my view", jpn: "私の見解では", exampleEng: "In my view, streaming services have improved access to foreign media.", exampleJpn: "私の見解では、ストリーミングサービスは海外メディアへのアクセスを向上させました。" },
-            { eng: "On the other hand", jpn: "他方では / その一方で", exampleEng: "Action movies are fun; on the other hand, documentaries are highly educational.", exampleJpn: "アクション映画は楽しいですが、他方でドキュメンタリーは非常に教育的です。" },
-            { eng: "For this reason", jpn: "こういうわけで", exampleEng: "Theaters have huge screens; for this reason, I prefer watching sci-fi films there.", exampleJpn: "映画館には巨大なスクリーンがあります。こういうわけで、私はそこでSF映画を見るのが好きです。" },
-            { eng: "Furthermore", jpn: "さらに / その上", exampleEng: "The acting was excellent. Furthermore, the special effects were stunning.", exampleJpn: "演技は素晴らしかったです。さらに、特殊効果は見事でした。" },
-            { eng: "As a matter of fact", jpn: "実際のところ", exampleEng: "As a matter of fact, I rarely watch television on weekdays.", exampleJpn: "実際のところ、私は平日はめったにテレビを見ません。" }
         ],
         homework: {
             vocab: [
@@ -1388,13 +1360,6 @@ title: "Task 3: Authentic Reading (Layout 9 - Split Cards & Quick Pitch)",
                 ]
             }
         ],
-        expressions: [
-            { eng: "For instance", jpn: "例えば", exampleEng: "Streaming is expensive. For instance, I pay for three different services.", exampleJpn: "ストリーミングは高額です。例えば、私は3つの異なるサービスにお金を払っています。" },
-            { eng: "Due to", jpn: "〜が原因で / 〜のために", exampleEng: "Due to choice fatigue, I spend twenty minutes just browsing the menu.", exampleJpn: "選択の疲れのために、私はメニューを閲覧するだけで20分を費やします。" },
-            { eng: "Even if", jpn: "たとえ〜だとしても", exampleEng: "Even if the price increases, I will keep my subscription.", exampleJpn: "たとえ価格が上がっても、私はサブスクリプションを維持します。" },
-            { eng: "In the past", jpn: "過去には", exampleEng: "In the past, we had to watch commercials during the movie.", exampleJpn: "過去には、私たちは映画の間にCMを見なければなりませんでした。" },
-            { eng: "Alike", jpn: "同様に", exampleEng: "This era is fantastic for creators and audiences alike.", exampleJpn: "この時代は、クリエイターと視聴者にとって同様に素晴らしいものです。" }
-        ],
         homework: {
             vocab: [
 { eng: "Exclusive rights", jpn: "独占配信権・独占権", formality: "Business expression", exEng: "That platform bought the exclusive rights to stream the sports league.", exJpn: "そのプラットフォームはそのスポーツリーグの独占配信権を購入しました。" },
@@ -1709,13 +1674,6 @@ grammarPoints: [
                     { eng: "I prefer to read a book rather than watching average TV.", jpn: "平均的なテレビを見るよりも、本を読む方が好きです。" }
                 ]
             }
-        ],
-        expressions: [
-            { eng: "In particular", jpn: "特に", exampleEng: "Documentaries, in particular, can highlight global crises.", exampleJpn: "特にドキュメンタリーは、世界的な危機を浮き彫りにすることができます。" },
-            { eng: "Thanks to", jpn: "〜のおかげで", exampleEng: "Thanks to streaming, foreign films are very accessible.", exampleJpn: "ストリーミングのおかげで、外国映画は非常にアクセスしやすくなっています。" },
-            { eng: "Without a doubt", jpn: "間違いなく / 疑いなく", exampleEng: "Without a doubt, movies shape our cultural values.", exampleJpn: "間違いなく、映画は私たちの文化的価値観を形作っています。" },
-            { eng: "Ultimately", jpn: "最終的に", exampleEng: "Ultimately, human emotions are universal across all cultures.", exampleJpn: "最終的に、人間の感情はすべての文化において普遍的です。" },
-            { eng: "For instance", jpn: "例えば", exampleEng: "Media can educate us. For instance, historical dramas teach us about the past.", exampleJpn: "メディアは私たちを教育することができます。例えば、歴史ドラマは過去について教えてくれます。" }
         ],
         homework: {
             vocab: [
@@ -2067,13 +2025,6 @@ exampleSpeech: {
                 ]
             }
         ],
-        expressions: [
-            { eng: "That being said", jpn: "そうは言っても", exampleEng: "Video calls are cheap. That being said, face-to-face meetings build more trust.", exampleJpn: "ビデオ通話は安いです。そうは言っても、対面での会議の方がより多くの信頼を築きます。" },
-            { eng: "On the downside", jpn: "マイナス面としては / 欠点としては", exampleEng: "I love the food in Paris. On the downside, the flights are very long.", exampleJpn: "パリの食べ物は大好きです。マイナス面としては、フライトが非常に長いことです。" },
-            { eng: "In my experience", jpn: "私の経験では", exampleEng: "In my experience, jet lag is much worse when flying east.", exampleJpn: "私の経験では、東へ飛ぶ時の方が時差ぼけはずっとひどいです。" },
-            { eng: "Despite this", jpn: "それにもかかわらず", exampleEng: "The hotel was expensive; despite this, the location was perfect.", exampleJpn: "ホテルは高額でした。それにもかかわらず、立地は完璧でした。" },
-            { eng: "Fundamentally", jpn: "根本的に", exampleEng: "Fundamentally, shaking hands shows respect to your business partner.", exampleJpn: "根本的に、握手をすることはビジネスパートナーへの敬意を示します。" }
-        ],
         homework: {
             vocab: [
                 { eng: "Travel light", jpn: "少ない荷物で身軽に旅をする（イディオム）", formality: "Neutral expression", exEng: "Try to travel light for a two-day trip.", exJpn: "2日間の出張なら身軽な荷物で行きましょう。" },
@@ -2388,13 +2339,6 @@ extendedReading: {
                     { eng: "That is the manager whose schedule is always full.", jpn: "あの人は、スケジュールがいつもいっぱいのマネージャーです。" }
                 ]
             }
-        ],
-        expressions: [
-            { eng: "Conversely", jpn: "逆に / 反対に", exampleEng: "In the West, they are direct. Conversely, in the East, they are often indirect.", exampleJpn: "欧米では直接的です。逆に、東洋では間接的であることが多いです。" },
-            { eng: "By the way", jpn: "ところで", exampleEng: "By the way, did you know that leaving food is a compliment here?", exampleJpn: "ところで、ここで食べ物を残すことは褒め言葉だということを知っていましたか？" },
-            { eng: "As a result", jpn: "その結果", exampleEng: "He didn't read the room. As a result, he offended the client.", exampleJpn: "彼は空気を読みませんでした。その結果、クライアントを怒らせてしまいました。" },
-            { eng: "In short", jpn: "手短に言えば / 要するに", exampleEng: "In short, you must adapt your communication style to succeed.", exampleJpn: "要するに、成功するためには自分のコミュニケーションスタイルを適応させなければなりません。" },
-            { eng: "For instance", jpn: "例えば", exampleEng: "Some cultures value time. For instance, being late in Germany is very bad.", exampleJpn: "一部の文化は時間を重んじます。例えば、ドイツで遅刻するのは非常に良くないことです。" }
         ],
 
         homework: {
@@ -2711,13 +2655,6 @@ roleplay: {
                     { eng: "The new eco-hotel is a bit farther from the center.", jpn: "新しいエコホテルは中心部から少し遠いです。" }
                 ]
             }
-        ],
-        expressions: [
-            { eng: "Consequently", jpn: "その結果として", exampleEng: "Flights burn lots of fuel; consequently, they create massive emissions.", exampleJpn: "フライトは多くの燃料を燃やします。その結果として、大量の排出物を生み出します。" },
-            { eng: "On the contrary", jpn: "それどころか / 逆に", exampleEng: "Virtual meetings are not useless; on the contrary, they are highly efficient.", exampleJpn: "バーチャル会議は無駄ではありません。それどころか、非常に効率的です。" },
-            { eng: "To be precise", jpn: "正確に言うと", exampleEng: "Aviation is a major polluter; to be precise, it causes 2% of global emissions.", exampleJpn: "航空は主要な汚染源です。正確に言うと、世界の排出量の2%を引き起こしています。" },
-            { eng: "Furthermore", jpn: "さらに / その上", exampleEng: "Hotels waste water. Furthermore, they use too much plastic.", exampleJpn: "ホテルは水を無駄にします。さらに、彼らはプラスチックを使いすぎます。" },
-            { eng: "Above all", jpn: "とりわけ / 何よりも", exampleEng: "Above all, we must reduce travel to protect the environment.", exampleJpn: "何よりも、環境を保護するために私たちは旅行（出張）を減らさなければなりません。" }
         ],
         homework: {
             vocab: [
@@ -3077,13 +3014,6 @@ roleplay: {
                 ]
             }
         ],
-        expressions: [
-            { eng: "Nowadays", jpn: "今日では / 最近は", exampleEng: "Nowadays, people buy almost everything online.", exampleJpn: "今日では、人々はほとんどすべてのものをオンラインで購入します。" },
-            { eng: "In the long run", jpn: "長い目で見れば", exampleEng: "Comparing prices saves money in the long run.", exampleJpn: "価格を比較することは、長い目で見ればお金の節約になります。" },
-            { eng: "Way too", jpn: "あまりにも〜すぎる (強調)", exampleEng: "The delivery fees are way too expensive.", exampleJpn: "配送料があまりにも高すぎます。" },
-            { eng: "Instead of", jpn: "〜の代わりに", exampleEng: "I shop online instead of going to the mall.", exampleJpn: "私はショッピングモールに行く代わりにオンラインで買い物をします。" },
-            { eng: "On top of that", jpn: "その上 / 加えて", exampleEng: "It saves time, and on top of that, it's cheaper.", exampleJpn: "それは時間の節約になり、その上、より安いです。" }
-        ],
         homework: {
             vocab: [
                 { eng: "Place an order", jpn: "注文する", formality: "Business English", exEng: "Once you place an order, we ship it within a day.", exJpn: "注文が確定したら、1日以内に発送いたします。" },
@@ -3398,13 +3328,6 @@ grammarPoints: [
                     { eng: "I want to go somewhere quiet rather than a crowded mall.", jpn: "混雑したモールよりも、どこか静かな場所に行きたいです。" }
                 ]
             }
-        ],
-        expressions: [
-            { eng: "In my opinion", jpn: "私の意見では", exampleEng: "In my opinion, physical stores will never completely die out.", exampleJpn: "私の意見では、実店舗が完全に消滅することは決してないでしょう。" },
-            { eng: "Alternatively", jpn: "代わりに / あるいは", exampleEng: "You can buy it online. Alternatively, you can visit our showroom.", exampleJpn: "オンラインで購入できます。あるいは、私たちのショールームを訪れることもできます。" },
-            { eng: "It seems to me that", jpn: "私には〜のように思える", exampleEng: "It seems to me that drones will replace delivery vans soon.", exampleJpn: "私には、ドローンがすぐに配送バンに取って代わるように思えます。" },
-            { eng: "On the whole", jpn: "全体的に見て", exampleEng: "On the whole, consumers prefer immediate gratification.", exampleJpn: "全体的に見て、消費者は即時の満足を好みます。" },
-            { eng: "To clarify", jpn: "明確にするために", exampleEng: "To clarify, I don't hate online shopping, I just prefer local shops.", exampleJpn: "明確にするために言っておくと、私はオンラインショッピングが嫌いなわけではなく、地元の店の方が好きなだけです。" }
         ],
         homework: {
             vocab: [
@@ -3721,13 +3644,6 @@ roleplay: {
                     { eng: "I want to buy something completely secure.", jpn: "私は完全に安全な何かを買いたいです。" }
                 ]
             }
-        ],
-        expressions: [
-            { eng: "On one hand", jpn: "一方で", exampleEng: "On one hand, personalized ads save time.", exampleJpn: "一方で、パーソナライズされた広告は時間を節約します。" },
-            { eng: "Consequently", jpn: "その結果として", exampleEng: "We collect data; consequently, our sales increase.", exampleJpn: "私たちはデータを収集します。その結果として、売上が増加します。" },
-            { eng: "In contrast", jpn: "対照的に", exampleEng: "TV ads are broad. In contrast, online ads are targeted.", exampleJpn: "テレビ広告は広範囲です。対照的に、オンライン広告はターゲットを絞っています。" },
-            { eng: "Personally", jpn: "個人的には", exampleEng: "Personally, I never click on sponsored posts.", exampleJpn: "個人的には、私は決してスポンサー付きの投稿をクリックしません。" },
-            { eng: "Therefore", jpn: "それゆえに / したがって", exampleEng: "Privacy is important; therefore, we must regulate data tracking.", exampleJpn: "プライバシーは重要です。したがって、私たちはデータ追跡を規制しなければなりません。" }
         ],
         homework: {
             vocab: [
@@ -4089,13 +4005,6 @@ roleplay: {
                 ]
             }
         ],
-        expressions: [
-            { eng: "Similarly", jpn: "同様に", exampleEng: "Farmers rely on the weather. Similarly, the tourism sector depends on it.", exampleJpn: "農家は天気に依存します。同様に、観光部門もそれに依存しています。" },
-            { eng: "Due to", jpn: "〜のために / 〜が原因で", exampleEng: "Due to global warming, sea levels are rising.", exampleJpn: "地球温暖化のために、海面が上昇しています。" },
-            { eng: "As a matter of fact", jpn: "実際のところ", exampleEng: "As a matter of fact, I always check the forecast.", exampleJpn: "実際のところ、私はいつも天気予報をチェックします。" },
-            { eng: "In recent years", jpn: "近年", exampleEng: "In recent years, we have seen an increase in extreme weather.", exampleJpn: "近年、私たちは異常気象の増加を目の当たりにしています。" },
-            { eng: "For example", jpn: "例えば", exampleEng: "Small changes help. For example, taking the bus saves energy.", exampleJpn: "小さな変化が役立ちます。例えば、バスに乗ることはエネルギーの節約になります。" }
-        ],
         homework: {
             vocab: [
                 { eng: "Cool morning", jpn: "涼しい朝", formality: "Neutral expression", exEng: "Autumn brings fresh air and cool mornings.", exJpn: "秋になると空気が澄んで涼しい朝が増えます。" },
@@ -4409,13 +4318,6 @@ roleplay: {
                     { eng: "If the servers crash, IT will need to restore the backup.", jpn: "もしサーバーがクラッシュすれば、IT部門はバックアップを復元する必要があります。" }
                 ]
             }
-        ],
-        expressions: [
-            { eng: "Because of this", jpn: "このために", exampleEng: "Earthquakes are common. Because of this, we are prepared.", exampleJpn: "地震はよくあります。このために、私たちは準備をしています。" },
-            { eng: "Furthermore", jpn: "さらに", exampleEng: "We have an emergency kit. Furthermore, we know the escape route.", exampleJpn: "私たちには防災キットがあります。さらに、避難ルートも知っています。" },
-            { eng: "For instance", jpn: "例えば", exampleEng: "Infrastructure is old. For instance, the drainage system is failing.", exampleJpn: "インフラは古いです。例えば、排水システムは機能しなくなっています。" },
-            { eng: "Ultimately", jpn: "最終的に", exampleEng: "Ultimately, personal safety is your own responsibility.", exampleJpn: "最終的に、個人の安全は自分自身の責任です。" },
-            { eng: "Without a doubt", jpn: "間違いなく", exampleEng: "Without a doubt, upgrading the power grid is expensive.", exampleJpn: "間違いなく、電力網のアップグレードは高額です。" }
         ],
         homework: {
             vocab: [
@@ -4732,13 +4634,6 @@ grammarPoints: [
                     { eng: "Often, corporations prioritize profits over the planet.", jpn: "しばしば、企業は地球よりも利益を優先します。" }
                 ]
             }
-        ],
-        expressions: [
-            { eng: "Moreover", jpn: "さらに / その上", exampleEng: "Recycling is good. Moreover, reducing plastic is even better.", exampleJpn: "リサイクルは良いことです。さらに、プラスチックを減らすことはさらに良いことです。" },
-            { eng: "Specifically", jpn: "具体的に言うと", exampleEng: "I avoid fast fashion. Specifically, I buy second-hand clothes.", exampleJpn: "私はファストファッションを避けています。具体的に言うと、古着を買います。" },
-            { eng: "As a rule", jpn: "原則として / 一般的に", exampleEng: "As a rule, I always turn off the lights when leaving a room.", exampleJpn: "原則として、私は部屋を出るときは必ず電気を消します。" },
-            { eng: "In my opinion", jpn: "私の意見では", exampleEng: "In my opinion, large corporations are the biggest polluters.", exampleJpn: "私の意見では、大企業が最大の汚染者です。" },
-            { eng: "Ultimately", jpn: "最終的に", exampleEng: "Ultimately, government regulations are needed to stop pollution.", exampleJpn: "最終的に、汚染を止めるには政府の規制が必要です。" }
         ],
         homework: {
             vocab: [
@@ -5098,13 +4993,6 @@ grammarPoints: [
                 ]
             }
         ],
-        expressions: [
-            { eng: "For instance", jpn: "例えば", exampleEng: "You need a mentor. For instance, a senior colleague can help you.", exampleJpn: "あなたにはメンターが必要です。例えば、先輩同僚が助けてくれます。" },
-            { eng: "Later on", jpn: "後で / 後ほど", exampleEng: "Good training prevents major mistakes later on.", exampleJpn: "良い訓練は、後々の大きなミスを防ぎます。" },
-            { eng: "Specifically", jpn: "具体的に言うと", exampleEng: "I prefer practical training. Specifically, I like to shadow my manager.", exampleJpn: "私は実践的な訓練を好みます。具体的に言うと、マネージャーをシャドーイング（観察）するのが好きです。" },
-            { eng: "As a result", jpn: "その結果として", exampleEng: "The setup was chaotic. As a result, the new hire felt unvalued.", exampleJpn: "セットアップは混沌としていました。その結果、新入社員は自分に価値がないと感じました。" },
-            { eng: "Ultimately", jpn: "最終的に", exampleEng: "Ultimately, clear communication reduces employee turnover.", exampleJpn: "最終的に、明確なコミュニケーションは従業員の離職率を下げます。" }
-        ],
         homework: {
             vocab: [
                 { eng: "First-day nerves", jpn: "初日の緊張", formality: "Casual expression", exEng: "A warm smile from my boss helped calm my first-day nerves.", exJpn: "上司の温かい笑顔で初日の緊張がほぐれました。" },
@@ -5420,13 +5308,6 @@ grammarPoints: [
                 ]
             }
         ],
-        expressions: [
-            { eng: "By the way", jpn: "ところで", exampleEng: "By the way, you don't have to wear a tie today.", exampleJpn: "ところで、今日はネクタイを締める必要はありませんよ。" },
-            { eng: "In general", jpn: "一般的に", exampleEng: "In general, we eat lunch at our desks.", exampleJpn: "一般的に、私たちはデスクで昼食を食べます。" },
-            { eng: "On the other hand", jpn: "その一方で", exampleEng: "Remote work is flexible; on the other hand, it requires discipline.", exampleJpn: "リモートワークは柔軟ですが、その一方で規律が必要です。" },
-            { eng: "To be honest", jpn: "正直に言うと", exampleEng: "To be honest, open offices are too noisy for me.", exampleJpn: "正直に言うと、オープンオフィスは私にはうるさすぎます。" },
-            { eng: "Specifically", jpn: "具体的に言うと", exampleEng: "We focus on results. Specifically, hitting sales targets.", exampleJpn: "私たちは結果に焦点を当てます。具体的に言うと、販売目標を達成することです。" }
-        ],
         homework: {
             vocab: [
                 { eng: "Smart casual", jpn: "スマートカジュアル（きれいめな私服）", formality: "Business English", exEng: "A clean shirt and slacks is easy smart casual style.", exJpn: "清潔なシャツとスラックスなら簡単なスマートカジュアルになります。" },
@@ -5741,13 +5622,6 @@ grammarPoints: [
                     { eng: "The 'sink or swim' training method is very overwhelming.", jpn: "「シンク・オア・スイム」の研修方法は非常に圧倒されるものです。（原因）" }
                 ]
             }
-        ],
-        expressions: [
-            { eng: "In contrast", jpn: "対照的に", exampleEng: "Formal training is structured. In contrast, shadowing is flexible.", exampleJpn: "公式な研修は構造化されています。対照的に、シャドーイングは柔軟です。" },
-            { eng: "Initially", jpn: "最初は", exampleEng: "Initially, learning a new job is overwhelming.", exampleJpn: "最初は、新しい仕事を学ぶことは圧倒されるものです。" },
-            { eng: "Rather than", jpn: "〜するよりもむしろ", exampleEng: "We learn by doing rather than reading manuals.", exampleJpn: "私たちはマニュアルを読むよりもむしろ、実践することで学びます。" },
-            { eng: "Ultimately", jpn: "最終的に", exampleEng: "Ultimately, a good mentor is the most valuable resource.", exampleJpn: "最終的に、良いメンターが最も価値のあるリソースです。" },
-            { eng: "To summarize", jpn: "要約すると", exampleEng: "To summarize, I prefer hands-on experience.", exampleJpn: "要約すると、私は実践的な経験を好みます。" }
         ],
         homework: {
             vocab: [
@@ -6107,13 +5981,6 @@ grammarPoints: [
                 ]
             }
         ],
-        expressions: [
-            { eng: "For instance", jpn: "例えば", exampleEng: "AI is everywhere. For instance, Siri is a virtual assistant.", exampleJpn: "AIはどこにでもあります。例えば、Siriはバーチャルアシスタントです。" },
-            { eng: "On the one hand... but on the other hand", jpn: "一方では... しかし他方では", exampleEng: "On the one hand, AI saves time, but on the other hand, it reduces privacy.", exampleJpn: "一方ではAIは時間を節約しますが、他方ではプライバシーを減少させます。" },
-            { eng: "Ultimately", jpn: "最終的に", exampleEng: "Ultimately, we control how AI is used in society.", exampleJpn: "最終的に、私たちはAIが社会でどのように使われるかをコントロールします。" },
-            { eng: "In my opinion", jpn: "私の意見では", exampleEng: "In my opinion, AI is a tool, not a threat.", exampleJpn: "私の意見では、AIはツールであり、脅威ではありません。" },
-            { eng: "Specifically", jpn: "具体的に言うと", exampleEng: "I worry about ethics. Specifically, I worry about bias in hiring.", exampleJpn: "私は倫理について心配しています。具体的に言うと、採用における偏見を心配しています。" }
-        ],
         homework: {
             vocab: [
                 { eng: "Set a morning alarm", jpn: "朝の目覚ましをセットする", formality: "Neutral expression", exEng: "Just say 'Wake me at seven' to set a morning alarm.", exJpn: "「7時に起こして」と話しかけるだけで目覚ましをセットできます。" },
@@ -6429,13 +6296,6 @@ grammarPoints: [
                 ]
             }
         ],
-        expressions: [
-            { eng: "Furthermore", jpn: "さらに / その上", exampleEng: "AI writes quickly. Furthermore, it checks grammar.", exampleJpn: "AIは速く書きます。さらに、文法をチェックします。" },
-            { eng: "In the past", jpn: "過去には", exampleEng: "In the past, you needed a massive budget to make a film.", exampleJpn: "過去には、映画を作るのに莫大な予算が必要でした。" },
-            { eng: "While", jpn: "〜である一方で", exampleEng: "While AI is fast, it lacks genuine emotion.", exampleJpn: "AIは速い一方で、本物の感情に欠けています。" },
-            { eng: "Ultimately", jpn: "最終的に", exampleEng: "Ultimately, the message matters more than the tool.", exampleJpn: "最終的に、ツールよりもメッセージの方が重要です。" },
-            { eng: "For instance", jpn: "例えば", exampleEng: "AI is helpful. For instance, generating blog outlines.", exampleJpn: "AIは役立ちます。例えば、ブログの構成を生成することなどです。" }
-        ],
         homework: {
             vocab: [
                 { eng: "Blog picture", jpn: "ブログ用の挿絵・画像", formality: "Neutral expression", exEng: "Small shop owners make a quick blog picture with apps.", exJpn: "小さなお店の店主はブログ用の挿絵をアプリでサッと作っています。" },
@@ -6750,13 +6610,6 @@ grammarPoints: [
                     { eng: "If the government passes laws, we will have a way to verify the truth.", jpn: "もし政府が法律を可決すれば、私たちは真実を検証する方法を持つことになります。" }
                 ]
             }
-        ],
-        expressions: [
-            { eng: "It goes without saying", jpn: "言うまでもなく", exampleEng: "It goes without saying that fake news is dangerous.", exampleJpn: "フェイクニュースが危険であることは言うまでもありません。" },
-            { eng: "On the other hand", jpn: "その一方で", exampleEng: "AI is creative. On the other hand, it is easily weaponized.", exampleJpn: "AIは創造的です。その一方で、簡単に武器化されます。" },
-            { eng: "Furthermore", jpn: "さらに / その上", exampleEng: "Deepfakes hurt politicians. Furthermore, they ruin businesses.", exampleJpn: "ディープフェイクは政治家を傷つけます。さらに、ビジネスをも台無しにします。" },
-            { eng: "Ultimately", jpn: "最終的に", exampleEng: "Ultimately, we have to adapt our security.", exampleJpn: "最終的に、私たちは自分たちのセキュリティを適応させなければなりません。" },
-            { eng: "As a matter of fact", jpn: "実際のところ", exampleEng: "As a matter of fact, I received a scam call yesterday.", exampleJpn: "実際のところ、昨日私は詐欺の電話を受けました。" }
         ],
         homework: {
             vocab: [
@@ -7116,13 +6969,6 @@ grammarPoints: [
                 ]
             }
         ],
-        "expressions": [
-            { "eng": "In my experience", "jpn": "私の経験では", "exampleEng": "In my experience, business lunches are crucial for closing deals.", "exampleJpn": "私の経験では、ビジネスランチは取引をまとめるために極めて重要です。" },
-            { "eng": "For instance", "jpn": "例えば", "exampleEng": "We respect dietary rules. For instance, we don't take vegans to steakhouses.", "exampleJpn": "私たちは食事のルールを尊重します。例えば、ヴィーガン（完全菜食主義者）をステーキハウスには連れて行きません。" },
-            { "eng": "Rather than", "jpn": "〜するよりもむしろ", "exampleEng": "I prefer casual cafes rather than formal dining rooms.", "exampleJpn": "フォーマルなダイニングルームよりもむしろ、カジュアルなカフェが好きです。" },
-            { "eng": "Actually", "jpn": "実は / 実際には", "exampleEng": "Actually, some online reviews are completely fake.", "exampleJpn": "実は、オンラインのレビューの中には完全に偽物であるものもあります。" },
-            { "eng": "To sum up", "jpn": "要約すると", "exampleEng": "To sum up, good table manners show you are a professional.", "exampleJpn": "要約すると、良いテーブルマナーはあなたがプロであることを示します。" }
-        ],
         "homework": {
             "vocab": [
                 { "eng": "Family restaurant", "jpn": "ファミリーレストラン（ファミレス）", "formality": "Neutral expression", "exEng": "A casual family restaurant is easy when eating with kids.", "exJpn": "子ども連れで食事をするときは気軽なファミレスが楽です。" },
@@ -7396,13 +7242,6 @@ grammarPoints: [
                 ]
             }
         ],
-        "expressions": [
-            { "eng": "Specifically", "jpn": "具体的に言うと", "exampleEng": "I have allergies. Specifically, I can't eat peanuts.", "exampleJpn": "私にはアレルギーがあります。具体的に言うと、ピーナッツが食べられません。" },
-            { "eng": "In my experience", "jpn": "私の経験では", "exampleEng": "In my experience, vegan food can be very delicious.", "exampleJpn": "私の経験では、ヴィーガンフードはとても美味しくなり得ます。" },
-            { "eng": "Rather than", "jpn": "〜するよりもむしろ", "exampleEng": "Eat natural food rather than counting calories.", "exampleJpn": "カロリーを計算するよりもむしろ、自然な食べ物を食べなさい。" },
-            { "eng": "On the other hand", "jpn": "その一方で", "exampleEng": "Apps help you lose weight, but on the other hand, they cause stress.", "exampleJpn": "アプリは減量に役立ちますが、その一方でストレスを引き起こします。" },
-            { "eng": "As a rule", "jpn": "原則として", "exampleEng": "As a rule, our kitchen keeps dairy and meat separate.", "exampleJpn": "原則として、当社のキッチンは乳製品と肉を分けています。" }
-        ],
         "homework": {
             "vocab": [
                 { "eng": "Eggs and yogurt", "jpn": "卵とヨーグルトの朝食", "formality": "Neutral expression", "exEng": "Eggs and yogurt give you good protein in the morning.", "exJpn": "朝に卵とヨーグルトを食べると良いタンパク質がとれます。" },
@@ -7675,13 +7514,6 @@ grammarPoints: [
                     { "eng": "Restaurants are charged huge commission rates.", "jpn": "レストランは莫大な手数料率を請求されます。" }
                 ]
             }
-        ],
-        "expressions": [
-            { "eng": "On the other hand", "jpn": "その一方で", "exampleEng": "Delivery is fast. On the other hand, it's expensive.", "exampleJpn": "デリバリーは速いです。その一方で、高価です。" },
-            { "eng": "It goes without saying", "jpn": "言うまでもなく", "exampleEng": "It goes without saying that good food takes time.", "exampleJpn": "美味しい食べ物に時間がかかるのは言うまでもありません。" },
-            { "eng": "Ultimately", "jpn": "最終的に", "exampleEng": "Ultimately, the customer has to pay the hidden fees.", "exampleJpn": "最終的に、消費者が隠し手数料を払わなければなりません。" },
-            { "eng": "For instance", "jpn": "例えば", "exampleEng": "Many countries ban tipping. For instance, Japan.", "exampleJpn": "多くの国がチップを禁止しています。例えば、日本です。" },
-            { "eng": "To put it bluntly", "jpn": "率直に言うと", "exampleEng": "To put it bluntly, tipping is an outdated system.", "exampleJpn": "率直に言うと、チップは時代遅れのシステムです。" }
         ],
         "homework": {
             "vocab": [
@@ -8035,13 +7867,6 @@ grammarPoints: [
                 ]
             }
         ],
-        "expressions": [
-            { "eng": "In contrast", "jpn": "対照的に", "exampleEng": "Sales acts fast. In contrast, engineering takes time.", "exampleJpn": "営業は素早く行動します。対照的に、エンジニアリングは時間をかけます。" },
-            { "eng": "For instance", "jpn": "例えば", "exampleEng": "Rules are important. For instance, setting email guidelines.", "exampleJpn": "ルールは重要です。例えば、メールのガイドラインを設定することです。" },
-            { "eng": "However", "jpn": "しかしながら", "exampleEng": "Collaboration is great. However, it can be stressful.", "exampleJpn": "協力は素晴らしいです。しかしながら、ストレスになることもあります。" },
-            { "eng": "Ultimately", "jpn": "最終的に", "exampleEng": "Ultimately, we all share the same company goals.", "exampleJpn": "最終的に、私たちは皆同じ会社の目標を共有しています。" },
-            { "eng": "Specifically", "jpn": "具体的に言うと", "exampleEng": "We have communication issues. Specifically, we clash over emails.", "exampleJpn": "私たちにはコミュニケーションの問題があります。具体的に言うと、メールを巡って衝突します。" }
-        ],
         "homework": {
             "vocab": [
                 { "eng": "Start-up meeting", "jpn": "開始時の顔合わせ会議（キックオフ）", "formality": "Business English", "exEng": "Let's hold a start-up meeting so all members meet each other.", "exJpn": "メンバー全員が顔を合わせるキックオフ会議を開きましょう。" },
@@ -8315,13 +8140,6 @@ grammarPoints: [
                 ]
             }
         ],
-        "expressions": [
-            { "eng": "Whenever", "jpn": "〜するときはいつでも", "exampleEng": "Whenever I disagree with a colleague, I speak privately.", "exampleJpn": "同僚と意見が合わないときはいつでも、私は個人的に話します。" },
-            { "eng": "Once", "jpn": "一旦〜すれば", "exampleEng": "Once everyone feels heard, finding a compromise is easy.", "exampleJpn": "一旦全員が話を聞いてもらえたと感じれば、妥協点を見つけるのは簡単です。" },
-            { "eng": "In contrast", "jpn": "対照的に", "exampleEng": "Some argue openly. In contrast, others hide their feelings.", "exampleJpn": "公然と議論する人もいます。対照的に、感情を隠す人もいます。" },
-            { "eng": "To make matters worse", "jpn": "さらに悪いことに", "exampleEng": "He was late. To make matters worse, he was passive-aggressive.", "exampleJpn": "彼は遅刻しました。さらに悪いことに、彼は受動的攻撃的でした。" },
-            { "eng": "Ultimately", "jpn": "最終的に", "exampleEng": "Ultimately, avoiding conflict destroys trust.", "exampleJpn": "最終的に、対立を避けることは信頼を破壊します。" }
-        ],
         "homework": {
             "vocab": [
                 { "eng": "Misread a short email", "jpn": "短いメールを「怒っている」と誤解する", "formality": "Neutral expression", "exEng": "Without emojis, it is easy to misread a short email as angry.", "exJpn": "文字だけの短いメールだと怒っていると誤解されやすいです。" },
@@ -8594,13 +8412,6 @@ grammarPoints: [
                     { "eng": "Good teamwork is about understanding how your colleagues work.", "jpn": "良いチームワークとは、同僚がどのように働くかを理解することです。" }
                 ]
             }
-        ],
-        "expressions": [
-            { "eng": "Generally speaking", "jpn": "一般的に言えば", "exampleEng": "Generally speaking, extroverts enjoy public speaking.", "exampleJpn": "一般的に言えば、外向型の人は人前で話すことを楽しみます。" },
-            { "eng": "On the other hand", "jpn": "その一方で", "exampleEng": "Introverts are quiet; on the other hand, they are great listeners.", "exampleJpn": "内向型の人は静かです。その一方で、彼らは素晴らしい聞き手です。" },
-            { "eng": "As a matter of fact", "jpn": "実際のところ", "exampleEng": "As a matter of fact, many CEOs are introverts.", "exampleJpn": "実際のところ、多くのCEOは内向型です。" },
-            { "eng": "To be honest", "jpn": "正直に言うと", "exampleEng": "To be honest, I hate brainstorming on the spot.", "exampleJpn": "正直に言うと、その場でブレインストーミングするのは嫌いです。" },
-            { "eng": "Bring out the best in", "jpn": "〜の良さを引き出す", "exampleEng": "A good manager brings out the best in both personality types.", "exampleJpn": "良いマネージャーは両方の性格タイプの良さを引き出します。" }
         ],
         "homework": {
             "vocab": [
@@ -8953,13 +8764,6 @@ grammarPoints: [
                 ]
             }
         ],
-        expressions: [
-            { eng: "Furthermore", jpn: "さらに", exampleEng: "Remote work saves time. Furthermore, it saves money.", exampleJpn: "リモートワークは時間を節約します。さらに、お金も節約します。" },
-            { eng: "While", jpn: "〜である一方で", exampleEng: "While I love the flexibility, I miss my coworkers.", exampleJpn: "柔軟性は大好きである一方で、同僚が恋しいです。" },
-            { eng: "Because of this", jpn: "このために", exampleEng: "I suffer from Zoom fatigue. Because of this, I prefer audio calls.", exampleJpn: "私はZoom疲れに苦しんでいます。このために、音声通話の方を好みます。" },
-            { eng: "Overall", jpn: "全体的に見て", exampleEng: "Overall, a hybrid model is the most balanced choice.", exampleJpn: "全体的に見て、ハイブリッドモデルが最もバランスの取れた選択です。" },
-            { eng: "Specifically", jpn: "具体的に言うと", exampleEng: "I miss social interaction. Specifically, casual coffee breaks.", exampleJpn: "私は社会的な交流が恋しいです。具体的に言うと、カジュアルなコーヒー休憩です。" }
-        ],
         homework: {
             vocab: [
                 { eng: "Packed commuter train", jpn: "すし詰めの満員電車", formality: "Neutral expression", exEng: "Nobody misses standing for an hour on a packed commuter train.", exJpn: "すし詰めの満員電車に1時間も立ちっぱなしで揺られるのを恋しがる人はいません。" },
@@ -9264,13 +9068,6 @@ grammarPoints: [
                     { eng: "Employees who feel isolated are more likely to quit.", jpn: "孤立していると感じる従業員は、より辞めやすい傾向があります。" }
                 ]
             }
-        ],
-        expressions: [
-            { eng: "Because of this", jpn: "このために", exampleEng: "Remote work is lonely. Because of this, we schedule coffee chats.", exampleJpn: "リモートワークは孤独です。このために、私たちはコーヒーチャットをスケジュールします。" },
-            { eng: "On the other hand", jpn: "その一方で", exampleEng: "Emails are slow, but on the other hand, they provide a written record.", exampleJpn: "メールは遅いですが、その一方で書面による記録を提供します。" },
-            { eng: "In the past", jpn: "過去には", exampleEng: "In the past, face time was the only way to measure productivity.", exampleJpn: "過去には、対面時間（職場にいること）が生産性を測る唯一の方法でした。" },
-            { eng: "Ultimately", jpn: "最終的に", exampleEng: "Ultimately, remote teams must rely on absolute trust.", exampleJpn: "最終的に、リモートチームは絶対的な信頼に依存しなければなりません。" },
-            { eng: "Specifically", jpn: "具体的に言うと", exampleEng: "We need tools. Specifically, we need asynchronous tools.", exampleJpn: "私たちはツールを必要としています。具体的に言うと、非同期ツールが必要です。" }
         ],
         homework: {
             vocab: [
@@ -9579,13 +9376,6 @@ grammarPoints: [
                     { eng: "The internet is fast, plus the coffee is free.", jpn: "インターネットは速いですし、加えてコーヒーは無料です。" }
                 ]
             }
-        ],
-        expressions: [
-            { eng: "On one hand", jpn: "一方で", exampleEng: "On one hand, traveling is fun, but it is also tiring.", exampleJpn: "一方で旅行は楽しいですが、疲れるものでもあります。" },
-            { eng: "For instance", jpn: "例えば", exampleEng: "There are risks. For instance, public Wi-Fi is rarely secure.", exampleJpn: "リスクがあります。例えば、公共のWi-Fiはめったに安全ではありません。" },
-            { eng: "In my opinion", jpn: "私の意見では", exampleEng: "In my opinion, everyone needs a change of scenery.", exampleJpn: "私の意見では、誰もが気分転換（景色の変化）を必要としています。" },
-            { eng: "Actually", jpn: "実は", exampleEng: "Actually, finding a quiet cafe is harder than it looks.", exampleJpn: "実は、静かなカフェを見つけるのは見た目よりも難しいのです。" },
-            { eng: "Ultimately", jpn: "最終的に", exampleEng: "Ultimately, results matter more than your physical location.", exampleJpn: "最終的に、物理的な場所よりも結果の方が重要なのです。" }
         ],
         homework: {
             vocab: [
@@ -9918,13 +9708,6 @@ grammarPoints: [
                 ]
             }
         ],
-        expressions: [
-            { eng: "Furthermore", jpn: "さらに / その上", exampleEng: "Classrooms are interactive. Furthermore, they teach social skills.", exampleJpn: "教室は対話型です。さらに、社会的なスキルも教えます。" },
-            { eng: "In the past", jpn: "過去には", exampleEng: "In the past, you had to pay expensive tuition fees.", exampleJpn: "過去には、高額な学費を支払わなければなりませんでした。" },
-            { eng: "Ultimately", jpn: "最終的に", exampleEng: "Ultimately, technology should support human interaction.", exampleJpn: "最終的に、テクノロジーは人間の交流をサポートするべきです。" },
-            { eng: "While", jpn: "〜である一方で", exampleEng: "While online learning is convenient, it isolates students.", exampleJpn: "オンライン学習は便利である一方で、学生を孤立させます。" },
-            { eng: "For example", jpn: "例えば", exampleEng: "Hybrid models are popular. For example, the flipped classroom.", exampleJpn: "ハイブリッドモデルは人気です。例えば、反転授業です。" }
-        ],
         homework: {
             vocab: [
                 { eng: "Chalkboard lecture", jpn: "黒板を使った従来型の講義", formality: "Neutral expression", exEng: "A classic ninety-minute chalkboard lecture can be inspiring if the professor tells great stories.", exJpn: "教授の話術が魅力的であれば、昔ながらの90分の黒板講義でも引き込まれます。" },
@@ -10229,13 +10012,6 @@ grammarPoints: [
                     { eng: "Corporate training should be practical, engaging, and relevant.", jpn: "企業の研修は、実践的で、魅力的で、関連性のあるものであるべきです。" }
                 ]
             }
-        ],
-        expressions: [
-            { eng: "In the past", jpn: "過去には", exampleEng: "In the past, you only needed one degree.", exampleJpn: "過去には、学位は1つで十分でした。" },
-            { eng: "Furthermore", jpn: "さらに", exampleEng: "It reduces stress. Furthermore, it prevents burnout.", exampleJpn: "それはストレスを減らします。さらに、燃え尽きを防ぎます。" },
-            { eng: "As a matter of fact", jpn: "実際のところ", exampleEng: "As a matter of fact, I am taking a class right now.", exampleJpn: "実際のところ、私は今まさにクラスを受講しています。" },
-            { eng: "To clarify", jpn: "明確にするために", exampleEng: "To clarify, the company only pays for related courses.", exampleJpn: "明確にするために言っておくと、会社は関連するコースにのみ支払いをします。" },
-            { eng: "Ultimately", jpn: "最終的に", exampleEng: "Ultimately, lifelong learning makes you happier.", exampleJpn: "最終的に、生涯学習はあなたをより幸せにします。" }
         ],
         homework: {
             vocab: [
@@ -10542,13 +10318,6 @@ grammarPoints: [
                     { eng: "He had such a high test score that I thought he was a genius.", jpn: "彼はあまりにも高いテストのスコアを持っていたので、私は彼が天才だと思いました。" }
                 ]
             }
-        ],
-        expressions: [
-            { eng: "In contrast", jpn: "対照的に", exampleEng: "Tests measure math. In contrast, they ignore teamwork.", exampleJpn: "テストは数学を測ります。対照的に、チームワークは無視します。" },
-            { eng: "For instance", jpn: "例えば", exampleEng: "Tests cause stress. For instance, students can't sleep.", exampleJpn: "テストはストレスを引き起こします。例えば、学生は眠れません。" },
-            { eng: "Ultimately", jpn: "最終的に", exampleEng: "Ultimately, we need alternative ways to measure skill.", exampleJpn: "最終的に、スキルを測る代替の（別の）方法が必要です。" },
-            { eng: "As a result", jpn: "その結果として", exampleEng: "They only study for exams. As a result, creativity dies.", exampleJpn: "彼らは試験のためだけに勉強します。その結果として、創造性が死にます。" },
-            { eng: "Rather than", jpn: "〜するよりもむしろ", exampleEng: "Evaluate hobbies rather than just test scores.", exampleJpn: "単なるテストのスコアよりもむしろ、趣味を評価しなさい。" }
         ],
         homework: {
             vocab: [
@@ -10880,13 +10649,6 @@ grammarPoints: [
                 ]
             }
         ],
-        expressions: [
-            { eng: "In contrast", jpn: "対照的に", exampleEng: "Virtual meetings are quiet. In contrast, physical ones are energetic.", exampleJpn: "バーチャル会議は静かです。対照的に、物理的なものはエネルギッシュです。" },
-            { eng: "For instance", jpn: "例えば", exampleEng: "Meetings need rules. For instance, creating an agenda.", exampleJpn: "会議にはルールが必要です。例えば、アジェンダを作成することです。" },
-            { eng: "Ultimately", jpn: "最終的に", exampleEng: "Ultimately, action items are the most important part of a meeting.", exampleJpn: "最終的に、アクションアイテムが会議の最も重要な部分です。" },
-            { eng: "Otherwise", jpn: "そうでなければ", exampleEng: "Use an agenda. Otherwise, people will go off-topic.", exampleJpn: "アジェンダを使用してください。そうでなければ、人々は話題から逸れてしまいます。" },
-            { eng: "Actually", jpn: "実は / 実際のところ", exampleEng: "Actually, I prefer standing meetings.", exampleJpn: "実は、私はスタンディングミーティングが好きです。" }
-        ],
         homework: {
             vocab: [
                 { eng: "No agenda, no attenda", jpn: "「議題なき会議に出席せず」（ビジネス・スラング標語）", formality: "Slang", exEng: "Tech startups joke about the rule 'no agenda, no attenda' to cut pointless calls!", exJpn: "ITベンチャーでは無駄な通話を減らすため、「アジェンダなき会議に出席せず」という標語がよく使われます！" },
@@ -11192,13 +10954,6 @@ grammarPoints: [
                 ]
             }
         ],
-        expressions: [
-            { eng: "In my opinion", jpn: "私の意見では", exampleEng: "In my opinion, consensus is often a waste of time.", exampleJpn: "私の意見では、合意（コンセンサス）はしばしば時間の無駄です。" },
-            { eng: "For instance", jpn: "例えば", exampleEng: "Groupthink is dangerous. For instance, nobody points out errors.", exampleJpn: "グループシンクは危険です。例えば、誰も間違いを指摘しません。" },
-            { eng: "On the other hand", jpn: "その一方で", exampleEng: "Data is objective. On the other hand, it ignores human emotion.", exampleJpn: "データは客観的です。その一方で、それは人間の感情を無視します。" },
-            { eng: "Ultimately", jpn: "最終的に", exampleEng: "Ultimately, the project manager must choose.", exampleJpn: "最終的に、プロジェクトマネージャーが選択しなければなりません。" },
-            { eng: "To summarize", jpn: "要約すると", exampleEng: "To summarize, we need both data and intuition.", exampleJpn: "要約すると、私たちにはデータと直観の両方が必要です。" }
-        ],
         homework: {
             vocab: [
                 { eng: "Look at customer numbers", jpn: "実際の顧客データを見る", formality: "Business English", exEng: "Opinions vary in the room, so let's open the dashboard and look at customer numbers.", exJpn: "室内で意見が割れているので、管理画面を開いて実際の顧客の数字を見てみましょう。" },
@@ -11503,13 +11258,6 @@ grammarPoints: [
                     { eng: "She is confident enough to present her wild ideas.", jpn: "彼女は自分の突拍子もないアイデアをプレゼンするのに十分な自信があります。" }
                 ]
             }
-        ],
-        expressions: [
-            { eng: "In my opinion", jpn: "私の意見では", exampleEng: "In my opinion, brainstorming is outdated.", exampleJpn: "私の意見では、ブレインストーミングは時代遅れです。" },
-            { eng: "On the one hand... but on the other hand", jpn: "一方で... しかし他方で", exampleEng: "On one hand, it's fun, but on the other hand, it's chaotic.", exampleJpn: "一方でそれは楽しいですが、他方で混沌としています。" },
-            { eng: "Ultimately", jpn: "最終的に", exampleEng: "Ultimately, we need practical solutions.", exampleJpn: "最終的に、私たちは実践的な解決策を必要としています。" },
-            { eng: "Actually", jpn: "実は / 実際には", exampleEng: "Actually, quiet employees have the best ideas.", exampleJpn: "実は、物静かな従業員が最高のアイデアを持っています。" },
-            { eng: "For instance", jpn: "例えば", exampleEng: "Try a new place. For instance, a coffee shop.", exampleJpn: "新しい場所を試してください。例えば、コーヒーショップです。" }
         ],
         homework: {
             vocab: [
@@ -11819,13 +11567,6 @@ grammarPoints: [
                 ]
             }
         ],
-        expressions: [
-            { eng: "Furthermore", jpn: "さらに / その上", exampleEng: "Macs are secure. Furthermore, they are reliable.", exampleJpn: "Macは安全です。さらに、信頼性があります。" },
-            { eng: "In contrast", jpn: "対照的に", exampleEng: "Windows is cheap. In contrast, Apple is a premium brand.", exampleJpn: "Windowsは安価です。対照的に、Appleはプレミアムブランドです。" },
-            { eng: "For instance", jpn: "例えば", exampleEng: "Open-source is free. For instance, Linux costs nothing.", exampleJpn: "オープンソースは無料です。例えば、Linuxは全くお金がかかりません。" },
-            { eng: "Ultimately", jpn: "最終的に", exampleEng: "Ultimately, you must choose the OS that fits your workflow.", exampleJpn: "最終的に、あなたは自分のワークフローに合うOSを選ばなければなりません。" },
-            { eng: "Actually", jpn: "実は / 実際のところ", exampleEng: "Actually, I prefer using a tablet for simple tasks.", exampleJpn: "実は、簡単なタスクにはタブレットを使う方が好きです。" }
-        ],
         homework: {
             vocab: [
                 { eng: "Boot up in seconds", jpn: "数秒で高速起動する（句動詞）", formality: "Neutral expression", exEng: "Solid-state drives let modern laptops boot up in seconds.", exJpn: "SSD搭載の最新ノートパソコンは、電源を入れてから数秒で起動します。" },
@@ -12131,13 +11872,6 @@ grammarPoints: [
                 ]
             }
         ],
-        expressions: [
-            { eng: "Furthermore", jpn: "さらに", exampleEng: "Updates fix bugs. Furthermore, they add security.", exampleJpn: "アップデートはバグを修正します。さらに、セキュリティを追加します。" },
-            { eng: "On the other hand", jpn: "その一方で", exampleEng: "New UI is pretty. On the other hand, it's confusing.", exampleJpn: "新しいUIは綺麗です。その一方で、混乱を招きます。" },
-            { eng: "Ultimately", jpn: "最終的に", exampleEng: "Ultimately, you must adapt to new software.", exampleJpn: "最終的に、新しいソフトウェアに適応しなければなりません。" },
-            { eng: "For instance", jpn: "例えば", exampleEng: "Tools change. For instance, AI cuts editing time.", exampleJpn: "ツールは変化します。例えば、AIは編集時間を削ります。" },
-            { eng: "Actually", jpn: "実は / 実際には", exampleEng: "Actually, I like the subscription model.", exampleJpn: "実は、私はサブスクリプションモデルが好きです。" }
-        ],
         homework: {
             vocab: [
                 { eng: "Schedule overnight updates", jpn: "寝ている夜間にアップデートを予約する", formality: "Neutral expression", exEng: "Set your phone to schedule overnight updates while plugged into the charger.", exJpn: "充電器に差して寝ている間に更新が終わるよう、夜間アップデートを予約しておきましょう。" },
@@ -12442,13 +12176,6 @@ grammarPoints: [
                     { eng: "The premium subscription is even more expensive this year.", jpn: "プレミアムサブスクリプションは今年さらに高額になっています。" }
                 ]
             }
-        ],
-        expressions: [
-            { eng: "Essentially", jpn: "本質的に", exampleEng: "Essentially, we do not own our software anymore.", exampleJpn: "本質的に、私たちはもはや自分のソフトウェアを所有していません。" },
-            { eng: "Honestly", jpn: "正直なところ", exampleEng: "Honestly, I am happy to pay a monthly fee.", exampleJpn: "正直なところ、私は喜んで月額料金を支払っています。" },
-            { eng: "Furthermore", jpn: "さらに / その上", exampleEng: "It is expensive. Furthermore, it is often unnecessary.", exampleJpn: "それは高価です。さらに、しばしば不要です。" },
-            { eng: "In the past", jpn: "過去には", exampleEng: "In the past, you bought a license once.", exampleJpn: "過去には、ライセンスを1度だけ買いました。" },
-            { eng: "As a result", jpn: "その結果として", exampleEng: "They have a monopoly. As a result, prices increase.", exampleJpn: "彼らは独占状態にあります。その結果として、価格が上がります。" }
         ],
         homework: {
             vocab: [
@@ -12781,13 +12508,6 @@ grammarPoints: [
                 ]
             }
         ],
-        expressions: [
-            { eng: "In my opinion", jpn: "私の意見では", exampleEng: "In my opinion, sleep is the most important factor.", exampleJpn: "私の意見では、睡眠が最も重要な要素です。" },
-            { eng: "Rather than", jpn: "〜するよりもむしろ", exampleEng: "Eat fresh food rather than fast food.", exampleJpn: "ファストフードよりもむしろ、新鮮な食べ物を食べなさい。" },
-            { eng: "On the other hand", jpn: "その一方で", exampleEng: "Diets are fast; on the other hand, they are dangerous.", exampleJpn: "ダイエットは速いです。その一方で、危険でもあります。" },
-            { eng: "Generally speaking", jpn: "一般的に言えば", exampleEng: "Generally speaking, sitting all day is very unhealthy.", exampleJpn: "一般的に言えば、一日中座っていることは非常に不健康です。" },
-            { eng: "To summarize", jpn: "要約すると", exampleEng: "To summarize, consistency is the key to fitness.", exampleJpn: "要約すると、継続がフィットネスの鍵です。" }
-        ],
         homework: {
             vocab: [
                 { eng: "Ten thousand steps a day", jpn: "1日1万歩", formality: "Neutral expression", exEng: "Getting off the train one stop early makes hitting ten thousand steps a day easy.", exJpn: "一駅手前で電車を降りて歩けば、1日1万歩の目標も簡単に達成できます。" },
@@ -13093,13 +12813,6 @@ grammarPoints: [
                 ]
             }
         ],
-        expressions: [
-            { eng: "Because of this", jpn: "このために", exampleEng: "Screens cause anxiety. Because of this, I turn my phone off.", exampleJpn: "画面は不安を引き起こします。このために、私はスマホの電源を切ります。" },
-            { eng: "On the other hand", jpn: "その一方で", exampleEng: "Yoga is nice; on the other hand, it doesn't fix overwork.", exampleJpn: "ヨガは素晴らしいです。その一方で、過労を治すものではありません。" },
-            { eng: "Ultimately", jpn: "最終的に", exampleEng: "Ultimately, a healthy culture starts with leadership.", exampleJpn: "最終的に、健全な文化はリーダーシップから始まります。" },
-            { eng: "For instance", jpn: "例えば", exampleEng: "Set boundaries. For instance, do not check emails at night.", exampleJpn: "境界線を設定しなさい。例えば、夜にメールをチェックしないことです。" },
-            { eng: "In my experience", jpn: "私の経験では", exampleEng: "In my experience, honest communication prevents burnout.", exampleJpn: "私の経験では、正直なコミュニケーションが燃え尽きを防ぎます。" }
-        ],
         homework: {
             vocab: [
                 { eng: "Sunday night dread", jpn: "日曜の夜になると翌日の仕事が憂鬱になる感覚（サザエさん症候群）", formality: "Neutral expression", exEng: "Constant Sunday night dread is a sign that something in your job needs to change.", exJpn: "毎週日曜の夜にひどく憂鬱になるなら、今の働き方の何かを見直すサインです。" },
@@ -13404,13 +13117,6 @@ grammarPoints: [
                     { eng: "I have been trying to listen to my body naturally.", jpn: "私は自然に自分の体の声を聞こうと努め続けています。" }
                 ]
             }
-        ],
-        expressions: [
-            { eng: "Because of this", jpn: "このために", exampleEng: "Trackers are gamified. Because of this, people exercise more.", exampleJpn: "トラッカーはゲーム化されています。このために、人々はより多く運動します。" },
-            { eng: "On the other hand", jpn: "その一方で", exampleEng: "Data is useful. On the other hand, it invades privacy.", exampleJpn: "データは便利です。その一方で、プライバシーを侵害します。" },
-            { eng: "Ultimately", jpn: "最終的に", exampleEng: "Ultimately, you must listen to your own body.", exampleJpn: "最終的に、あなたは自分自身の体の声を聞かなければなりません。" },
-            { eng: "For instance", jpn: "例えば", exampleEng: "Data is sensitive. For instance, heart rate tracking.", exampleJpn: "データは機密性が高いです。例えば、心拍数の追跡です。" },
-            { eng: "In my experience", jpn: "私の経験では", exampleEng: "In my experience, constant reminders are annoying.", exampleJpn: "私の経験では、絶え間ないリマインダーは迷惑です。" }
         ],
         homework: {
             vocab: [
@@ -13743,13 +13449,6 @@ grammarPoints: [
                 ]
             }
         ],
-        expressions: [
-            { eng: "By the way", jpn: "ところで", exampleEng: "By the way, jeans are allowed on Fridays.", exampleJpn: "ところで、金曜日はジーンズが許可されています。" },
-            { eng: "Additionally", jpn: "さらに / 加えて", exampleEng: "We offer flexibility. Additionally, we provide free lunches.", exampleJpn: "私たちは柔軟性を提供します。さらに、無料のランチも提供します。" },
-            { eng: "On the contrary", jpn: "それどころか / 逆に", exampleEng: "It is not lazy to rest; on the contrary, it prevents burnout.", exampleJpn: "休むことは怠惰ではありません。それどころか、燃え尽きを防ぎます。" },
-            { eng: "Overall", jpn: "全体的に見て", exampleEng: "Overall, the new culture is highly positive.", exampleJpn: "全体的に見て、新しい文化は非常に肯定的です。" },
-            { eng: "Specifically", jpn: "具体的に言うと", exampleEng: "We need rules. Specifically, an email curfew.", exampleJpn: "私たちにはルールが必要です。具体的に言うと、メールの門限（禁止時間）です。" }
-        ],
         homework: {
             vocab: [
                 { eng: "Ergonomic monitor arm", jpn: "角度を自在に変えられるモニターアーム", formality: "Neutral expression", exEng: "Every shared desk has an ergonomic monitor arm and a single USB-C cable.", exJpn: "すべての共有デスクにモニターアームが付いていて、ケーブル1本差すだけで使えます。" },
@@ -14055,13 +13754,6 @@ grammarPoints: [
                     { eng: "Physical offices are absolutely essential for mentorship.", jpn: "物理的なオフィスは、メンターシップのために絶対に不可欠です。" }
                 ]
             }
-        ],
-        expressions: [
-            { eng: "In contrast", jpn: "対照的に", exampleEng: "Remote work is quiet. In contrast, the office is noisy.", exampleJpn: "リモートワークは静かです。対照的に、オフィスはうるさいです。" },
-            { eng: "Ultimately", jpn: "最終的に", exampleEng: "Ultimately, the hybrid model is the fairest solution.", exampleJpn: "最終的に、ハイブリッドモデルが最も公平な解決策です。" },
-            { eng: "On the other hand", jpn: "その一方で", exampleEng: "Remote work is flexible; on the other hand, it is isolating.", exampleJpn: "リモートワークは柔軟です。その一方で、孤立感があります。" },
-            { eng: "As a matter of fact", jpn: "実際のところ", exampleEng: "As a matter of fact, productivity increased during the pandemic.", exampleJpn: "実際のところ、パンデミック中に生産性は向上しました。" },
-            { eng: "For instance", jpn: "例えば", exampleEng: "We need the office for certain tasks. For instance, team building.", exampleJpn: "特定のタスクにはオフィスが必要です。例えば、チームビルディングです。" }
         ],
         homework: {
             vocab: [
@@ -14369,13 +14061,6 @@ grammarPoints: [
                     { eng: "Staying professional and neutral is the only way to survive.", jpn: "プロフェッショナルで中立を保つことが、生き残る唯一の方法です。" }
                 ]
             }
-        ],
-        expressions: [
-            { eng: "In my opinion", jpn: "私の意見では", exampleEng: "In my opinion, office politics is unavoidable.", exampleJpn: "私の意見では、社内政治は避けられません。" },
-            { eng: "Rather than", jpn: "〜するよりもむしろ", exampleEng: "Focus on your work rather than gossiping.", exampleJpn: "噂話をするよりもむしろ、仕事に集中しなさい。" },
-            { eng: "As a matter of fact", jpn: "実際のところ", exampleEng: "As a matter of fact, networking is a skill.", exampleJpn: "実際のところ、ネットワーキングはスキルです。" },
-            { eng: "Ultimately", jpn: "最終的に", exampleEng: "Ultimately, you have to build relationships to lead.", exampleJpn: "最終的に、リーダーになるためには人間関係を築かなければなりません。" },
-            { eng: "To summarize", jpn: "要約すると", exampleEng: "To summarize, set clear boundaries to avoid drama.", exampleJpn: "要約すると、ドラマ（いざこざ）を避けるために明確な境界線を設定してください。" }
         ],
         homework: {
             vocab: [
@@ -15846,3 +15531,17 @@ b1Curriculum.forEach((lesson, index) => {
         lesson.pronunciation = pronunciationHints[index];
     }
 });
+
+// Pull 7 transitional expressions from transitions.js for every Opinion Exchange lesson
+if (typeof getTransitionsForLesson === 'function') {
+    b1Curriculum.forEach((lesson) => {
+        if (lesson.type === 'opinion') {
+            lesson.expressions = getTransitionsForLesson(lesson.id);
+            const catMeta = typeof getTransitionCategoryForLesson === 'function' ? getTransitionCategoryForLesson(lesson.id) : null;
+            if (catMeta) {
+                lesson.transitionCategory = catMeta.category;
+                lesson.transitionCategoryJpn = catMeta.categoryJpn;
+            }
+        }
+    });
+}
