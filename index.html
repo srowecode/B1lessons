@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -449,12 +450,48 @@
         
         .timer-display { font-size: 1.5rem; font-weight: 800; font-family: monospace; min-width: 80px; text-align: center; }
 
-        .shadowing-guide { background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; padding: 18px; margin-bottom: 20px; }
-        .shadowing-guide h5 { margin-top: 0; color: var(--accent); font-size: 1.1rem; margin-bottom: 10px; }
-        .shadowing-steps { list-style: none; padding-left: 0; margin: 0; }
-        .shadowing-steps li { margin-bottom: 10px; font-size: 0.95rem; line-height: 1.5; }
-        .shadowing-steps li strong { color: var(--text-dark); display: block; }
+        .shadowing-guide {
+            background: #fffbeb !important;
+            border: 1px solid #fde68a !important;
+            border-radius: 8px !important;
+            padding: 12px 16px 18px !important;
+            margin-top: 0 !important;
+            margin-bottom: 28px !important;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+        .shadowing-guide h5 {
+            margin: 0 0 6px 0;
+            color: var(--accent);
+            font-size: 0.98rem;
+        }
+        .shadowing-steps-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+        .shadowing-steps {
+            list-style: none;
+            padding-left: 0;
+            margin: 0;
+        }
+        .shadowing-steps li {
+            margin-bottom: 14px;
+            font-size: 0.88rem;
+            line-height: 1.38;
+        }
+        .shadowing-steps li strong {
+            color: var(--text-dark);
+            display: block;
+            margin-bottom: 2px;
+        }
 
+        @media (max-width: 768px) {
+            .shadowing-steps-grid {
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+        }
         #progress-container { overflow: visible; }
         @keyframes safeBreakout {
             0% { transform: scale(1); background-color: var(--accent); box-shadow: 0 0 10px var(--accent); }
@@ -843,6 +880,65 @@
             border-color: #db2777;
         }
 
+        /* --- OPINION TOPIC INTRO FLEX WITH LEFT PHOTOS --- */
+        .topic-intro-flex {
+            display: flex;
+            gap: 24px;
+            align-items: stretch;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+        .topic-photos-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            width: 140px;
+            flex-shrink: 0;
+            justify-content: space-evenly;
+        }
+        .topic-photo-wrapper {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            border: 2px solid var(--border);
+            background: #f1f5f9;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+        .topic-photo-wrapper:hover {
+            transform: translateY(-2px);
+            border-color: var(--primary-light);
+            box-shadow: 0 8px 16px rgba(79, 70, 229, 0.12);
+        }
+        .topic-photo-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .topic-photo-name {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(15, 23, 42, 0.85);
+            color: white;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-align: center;
+            padding: 5px 3px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        .topic-intro-passages {
+            flex: 1;
+            min-width: 300px;
+        }
+
         @media (max-width: 1150px) {
             .layout-4col { grid-template-columns: repeat(2, 1fr); }
         }
@@ -878,6 +974,27 @@
             .topic-card { flex-direction: column; }
             .dialogue-box, .dialogue-box-horizontal, .roleplay-box, .homework-box, .practice-container, .grammar-details, .grammar-row-box { padding: 15px; }
             .vocab-timer-panel { flex-direction: column; align-items: stretch; }
+
+            /* responsive adjustment for topic intro horizontal thumbnail wrap */
+            .topic-intro-flex {
+                flex-direction: column;
+                gap: 16px;
+            }
+            .topic-photos-sidebar {
+                flex-direction: row;
+                width: 100%;
+                justify-content: flex-start;
+                gap: 12px;
+            }
+            .topic-photo-wrapper {
+                width: 80px;
+                height: 80px;
+                aspect-ratio: 1;
+            }
+            .topic-photo-name {
+                font-size: 0.65rem;
+                padding: 3px 2px;
+            }
         }
 
         @media (max-width: 480px) {
@@ -1971,7 +2088,6 @@
             }
 
             const startAngle = wheelCurrentAngle;
-            // 5 to 7 full rotations + random offset over 2.5 seconds (within 2-3s requirement)
             const totalRotation = (5 + Math.random() * 2) * Math.PI * 2 + Math.random() * Math.PI * 2;
             const duration = 2500;
             const startTime = performance.now();
@@ -2069,7 +2185,6 @@
 
         function createSpeakingQuestionPrompt(funcItem) {
             const rawCat = stripHtmlTags(funcItem.category || '').trim();
-            // Strip B1's "[Person A]" / "[Person B]" prefix before parsing Japanese parentheses
             const withoutRole = rawCat.replace(/^\[Person\s*[AB]\]\s*/i, '').trim();
             const jpnMatch = withoutRole.match(/[（(]([^）)]+)[）)]/);
             const catJpn = jpnMatch ? jpnMatch[1].trim() : '';
@@ -2737,10 +2852,10 @@
 
             container.innerHTML = html;
 
-            // Initialize the Canvas Wheel of Fortune after DOM injection
             initTransitionWheel(data.transitionalExpressions);
         }
-function loadLesson(internalCall = false) {
+
+        function loadLesson(internalCall = false) {
             try {
                 clearVocabTimer();
                 if (currentMp3Audio) {
@@ -2867,7 +2982,7 @@ function loadLesson(internalCall = false) {
             html += '<p style="margin: 0 0 10px 0; font-weight: bold; color: #0284c7; font-size: 1.05rem;">👨‍💻 エンジニア向け解説：なぜ反転授業（フリップト・ラーニング）なのか？</p>';
             html += '<p class="jpn-text" style="margin: 0 0 10px 0; font-size: 0.95rem; line-height: 1.6; color: var(--text-dark);">お疲れ様です！フリップト・ラーニングって聞いたことありますか？これ、開発現場にいる人なら絶対しっくりくると思うんですけど、要するに<strong>「APIドキュメントや仕様書は非同期で事前に読んでおいて、同期ミーティング（授業）の時間はハンズオンの実装とディスカッションに全振りしようぜ」</strong>っていうアプローチなんんですよね。</p>';
             html += '<p class="jpn-text" style="margin: 0 0 10px 0; font-size: 0.95rem; line-height: 1.6; color: var(--text-dark);">従来の学校の授業だと「教室でインプット（講義）して、家でアウトプット（宿題）」だったのを「反転」させて、<strong>「家でインプット（事前の仕込み）して、教室でアウトプット（スピーキング）」</strong>にする仕組みです。</p>';
-            html += '<p class="jpn-text" style="margin: 0; font-size: 0.95rem; line-height: 1.6; color: var(--text-dark);">語学、特にスピーキング力を爆速で上げるにはこれがマジで効きます。せっかくの講師との貴重なセッション時間を、一人でもできる単語や文法のインプットに使うのってコスパ悪いじゃないですか。事前に知識を頭に入れておけば、レッスン中はひたすら<strong>「口を動かしてエラー（言い間違い）を出して、その場でデバッグ（修正）する」</strong>っていうアジャイルな実践サイクルに集中できるんです。事前の仕込みをバッチリやって、本番でガンガンアウトプットしていきましょう！</p>';
+            html += '<p class="jpn-text" style="margin: 0 0 10px 0; font-size: 0.95rem; line-height: 1.6; color: var(--text-dark);">語学、特にスピーキング力を爆速で上げるにはこれがマジで効きます。せっかくの講師との貴重なセッション時間を、一人でもできる単語や文法のインプットに使うのってコスパ悪いじゃないですか。事前に知識を頭に入れておけば、レッスン中はひたすら<strong>「口を動かしてエラー（言い間違い）を出して、その場でデバッグ（修正）する」</strong>っていうアジャイルな実践サイクルに集中できるんです。事前の仕込みをバッチリやって、本番でガンガンアウトプットしていきましょう！</p>';
             html += '</div>';
 
             if (specificAdvice !== "") {
@@ -3007,7 +3122,7 @@ function loadLesson(internalCall = false) {
                 html += renderInteractiveGrammar(lesson);
                 html += '<div class="section-card"><h3>Role-Play Prompt (ロールプレイ)</h3><div class="roleplay-box"><p>' + lesson.roleplay + '</p></div></div>';
 
-                /* --- 4 FULL-PAGE PRESENTATION SLIDES BELOW ROLEPLAY PROMPT --- */
+                /* --- 4 FULL-PAGE PRESENTATION SLIDES --- */
                 const slideConfigs = [
                     { num: '01', title: 'Outline', jpn: '概要・構成', placeholder: 'Write your presentation outline and key agenda points here...' },
                     { num: '02', title: 'Problem', jpn: '問題点', placeholder: 'Summarize the core problem or issue from the case study...' },
@@ -3221,11 +3336,9 @@ function loadLesson(internalCall = false) {
                         return colHtml;
                     };
 
-                    // Fallback split if any lesson still uses legacy `expressions`
                     let expA = lesson.expressionsA || (lesson.expressions ? lesson.expressions.slice(0, 4) : []);
                     let expB = lesson.expressionsB || (lesson.expressions ? lesson.expressions.slice(4, 8) : []);
 
-                    // Equal-Height 3-Column Grid: Col 1 = Person A, Col 2 = Person B, Col 3 = Dialogue Structure
                     html += '<div class="layout-3col">';
                     html += renderFunctionColumn(
                         'Person A: Speaking Functions',
@@ -3358,17 +3471,37 @@ function loadLesson(internalCall = false) {
             container.innerHTML = html;
         }
 
+        function pickRandomPhotoIndices(count, maxCount) {
+            const safeMax = Math.max(1, maxCount);
+            const target = Math.min(count, safeMax);
+            const chosen = [];
+            while (chosen.length < target) {
+                const rand = Math.floor(Math.random() * safeMax) + 1;
+                if (!chosen.includes(rand)) {
+                    chosen.push(rand);
+                }
+            }
+            while (chosen.length < count) {
+                chosen.push(Math.floor(Math.random() * safeMax) + 1);
+            }
+            return chosen;
+        }
+
         function renderTopicIntroduction(lesson) {
-            let html = '<div class="section-card" style="margin-bottom: 25px;">';
+            let html = '<div class="section-card" style="margin-bottom: 85px;">';
             html += '<h3>Topic Introduction (トピックの紹介)</h3>';
             
             html += '<div class="shadowing-guide">';
-            html += '<p style="font-weight: 600; font-size: 1.05rem; color: var(--text-dark); margin-top: 0; margin-bottom: 15px;">In the lesson: In your own words, give the teacher a summary of what each speaker talks about.</p>';
-            html += '<h5 style="margin-top: 0; color: var(--accent); font-size: 1.1rem; margin-bottom: 10px;">Before the lesson:<br>🗣️ Shadow the content (コンテンツのシャドーイング)</h5>';
+            html += '<p style="font-weight: 600; font-size: 0.95rem; color: var(--text-dark); margin: 0 0 8px 0;">In the lesson: In your own words, give the teacher a summary of what each speaker talks about.</p>';
+            html += '<h5 style="margin: 0 0 20px 0; color: var(--accent); font-size: 0.98rem;">Before the lesson: 🗣️ Shadow the content (コンテンツのシャドーイング)</h5>';
+            html += '<div class="shadowing-steps-grid">';
             html += '<ul class="shadowing-steps">';
-            html += '<li><strong>Step 1: Listening and reading (ステップ1：聞き取りとリーディング)</strong><br>Listen to the content and read along in your head.<br><span class="jpn-text" style="color:var(--text-light); font-size:0.85rem;">(音声を聞きながら、頭の中で一緒にテキストを読んでください。)</span></li>';
-            html += '<li><strong>Step 2: Shadowing (ステップ2：シャドーイング)</strong><br>Listen and repeat each sentence from the paragraph while looking at the script. For an added challenge, you can click the "toggle English" button and try to shadow it without the script. It\'s hard, but rewarding.<br><span class="jpn-text" style="color:var(--text-light); font-size:0.85rem;">(台本を見ながら、段落の各文を聞いては繰り返してください。さらに難易度を上げたい場合は、「英語表示の切り替え」ボタンをクリックし、台本なしでシャドーイングに挑戦してみてください。難しいですが、やりがいがあります。)</span></li>';
-            html += '</ul></div>';
+            html += '<li><strong>Step 1: Listening and reading (ステップ1：聞き取りとリーディング)</strong>Listen to the content and read along in your head. <span class="jpn-text" style="color:var(--text-light); font-size:0.8rem;">(音声を聞きながら、頭の中で一緒にテキストを読んでください。)</span></li>';
+            html += '</ul>';
+            html += '<ul class="shadowing-steps">';
+            html += '<li><strong>Step 2: Shadowing (ステップ2：シャドーイング)</strong>Listen and repeat each sentence from the paragraph while looking at the script.  <span class="jpn-text" style="color:var(--text-light); font-size:0.8rem;">(台本を見ながら、段落の各文を聞いては繰り返してください。)</span></li>';
+            html += '</ul>';
+            html += '</div></div>';
 
             html += '<div class="audio-controls-panel" style="flex-direction: column; align-items: stretch; gap: 10px;">';
             html += '<div style="display: flex; gap: 10px; flex-wrap: wrap;">';
@@ -3398,14 +3531,61 @@ function loadLesson(internalCall = false) {
             html += '<button class="action-btn" style="background: var(--accent); font-size: 0.9rem; padding: 6px 12px;" onclick="toggleTopicJapanese()">👁️ Toggle Japanese</button>';
             html += '</div>';
 
-            html += '<div class="homework-box" style="background: white; padding: 15px 20px;">';
-            lesson.topicIntroduction.speakers.forEach((speaker, index) => {
-                html += '<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; padding: 15px 0; border-bottom: ' + (index < lesson.topicIntroduction.speakers.length - 1 ? '1px dashed var(--border)' : 'none') + ';">';
-                html += '<div><p class="topic-eng-text" style="font-size: 1.05rem; font-weight: 500; margin: 0;"><strong>' + speaker.name + ':</strong> ' + speaker.eng + '</p></div>';
-                html += '<div><p class="topic-jpn-text jpn-text" style="font-size: 0.95rem; color: var(--text-light); margin: 0;"><strong>' + speaker.name + '：</strong> ' + speaker.jpn + '</p></div>';
+            const isOpinion = lesson.type === "opinion";
+            const speakers = (lesson.topicIntroduction && lesson.topicIntroduction.speakers) ? lesson.topicIntroduction.speakers : [];
+            const hasThreeSpeakers = speakers.length === 3;
+
+            if (isOpinion && hasThreeSpeakers) {
+                // Update these counts as you add more photos (up to 50)
+                const MALE_PHOTO_COUNT = 4;   // mphoto (1).jpg to mphoto (4).jpg
+                const FEMALE_PHOTO_COUNT = 6; // fphoto (1).jpg to fphoto (6).jpg
+
+                const maleIndices = pickRandomPhotoIndices(2, MALE_PHOTO_COUNT);
+                const femaleIndices = pickRandomPhotoIndices(1, FEMALE_PHOTO_COUNT);
+
+                const photoFiles = [
+                    `mphoto (${maleIndices[0]}).jpg`,
+                    `fphoto (${femaleIndices[0]}).jpg`,
+                    `mphoto (${maleIndices[1]}).jpg`
+                ];
+
+                html += '<div class="topic-intro-flex">';
+                
+                // Left Column: The stacked profile pictures (Man, Woman, Man)
+                html += '<div class="topic-photos-sidebar">';
+                speakers.forEach((speaker, sIdx) => {
+                    const imgFile = photoFiles[sIdx];
+                    html += '<div class="topic-photo-wrapper">';
+                    html += '<img src="' + imgFile + '" alt="' + speaker.name + '" class="topic-photo-img" onerror="this.onerror=null; this.src=\'course001.jpg\';">'; 
+                    html += '<div class="topic-photo-name">' + speaker.name + '</div>';
+                    html += '</div>';
+                });
+                html += '</div>'; // end topic-photos-sidebar
+
+                // Right Column: Conversation text
+                html += '<div class="homework-box topic-intro-passages" style="background: white; padding: 15px 20px; flex: 1; margin: 0; border: 1px solid var(--border); box-shadow: 0 4px 10px rgba(0,0,0,0.02);">';
+                speakers.forEach((speaker, index) => {
+                    html += '<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; padding: 15px 0; border-bottom: ' + (index < speakers.length - 1 ? '1px dashed var(--border)' : 'none') + ';">';
+                    html += '<div><p class="topic-eng-text" style="font-size: 1.05rem; font-weight: 500; margin: 0;"><strong>' + speaker.name + ':</strong> ' + speaker.eng + '</p></div>';
+                    html += '<div><p class="topic-jpn-text jpn-text" style="font-size: 0.95rem; color: var(--text-light); margin: 0;"><strong>' + speaker.name + '：</strong> ' + speaker.jpn + '</p></div>';
+                    html += '</div>';
+                });
+                html += '</div>'; // end topic-intro-passages
+
+                html += '</div>'; // end topic-intro-flex
+            } else {
+                // Fallback / non-opinion rendering
+                html += '<div class="homework-box" style="background: white; padding: 15px 20px;">';
+                speakers.forEach((speaker, index) => {
+                    html += '<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; padding: 15px 0; border-bottom: ' + (index < speakers.length - 1 ? '1px dashed var(--border)' : 'none') + ';">';
+                    html += '<div><p class="topic-eng-text" style="font-size: 1.05rem; font-weight: 500; margin: 0;"><strong>' + speaker.name + ':</strong> ' + speaker.eng + '</p></div>';
+                    html += '<div><p class="topic-jpn-text jpn-text" style="font-size: 0.95rem; color: var(--text-light); margin: 0;"><strong>' + speaker.name + '：</strong> ' + speaker.jpn + '</p></div>';
+                    html += '</div>';
+                });
                 html += '</div>';
-            });
-            html += '</div></div>';
+            }
+
+            html += '</div>';
             return html;
         }
 
