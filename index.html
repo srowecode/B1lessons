@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>B1 IT English Mastery</title>
+    <title>Role-plays | Opinion Discussions | Case Studies | Speaking tests | Review</title>
     <style>
         :root {
             --primary: #4f46e5;       
@@ -1018,8 +1018,8 @@
 
     <header class="hero" id="main-hero" style="display: none;">
         <div class="hero-text-wrapper">
-            <h1 class="hero-title">B1 IT ENGLISH</h1>
-            <p class="hero-subtitle">Practical Speaking for Japan's IT Industry</p>
+            <h1 class="hero-title">Agile English B1</h1>
+            <p class="hero-subtitle">Role-plays | Opinion Discussions | Case Studies | Speaking tests | Review</p>
         </div>
     </header>
 
@@ -1034,7 +1034,7 @@
         </div>
 
         <div id="landingPage" class="section-card">
-            <h2 style="font-size: 2.2rem; margin-bottom: 10px;">B1 English Mastery for IT Professionals</h2>
+            <h2 style="font-size: 2.2rem; margin-bottom: 10px;">Role-plays | Opinion Discussions | Case Studies | Speaking tests | Review</h2>
             <div class="goal-overview" style="margin-bottom: 30px;">
                 <p><strong>Course Focus:</strong> Practical Speaking Skills | CEFR B1 Level | IT Industry Context</p>
                 <p class="jpn-text" style="font-weight: normal; margin-top: 8px;"><strong>コースの焦点：</strong> 実践的なスピーキングスキル | CEFR B1レベル | 日本のIT業界向けコンテキスト</p>
@@ -1235,6 +1235,7 @@
         <div id="lessonContent" style="display: none;"></div>
     </div>
 
+    <script src="transitions.js"></script>
     <script src="B1curriculum.js"></script>
     <script>
         let currentMp3Audio = null;
@@ -1295,10 +1296,15 @@
                         if (!l.expressionsA && !l.expressionsB && l.expressions && Array.isArray(l.expressions)) {
                             l.expressions.forEach(cat => allSpeakingFunctions.push({ ...cat, sourceLesson: l.title }));
                         }
-                    } else if (l.expressions && Array.isArray(l.expressions)) {
-                        l.expressions.forEach(exp => {
-                            allTransitional.push({ ...exp, sourceLesson: l.title });
-                        });
+                    } else {
+                        const lessonExps = (l.type === 'opinion' && typeof getTransitionsForLesson === 'function')
+                            ? getTransitionsForLesson(l.id)
+                            : l.expressions;
+                        if (lessonExps && Array.isArray(lessonExps)) {
+                            lessonExps.forEach(exp => {
+                                allTransitional.push({ ...exp, sourceLesson: l.title });
+                            });
+                        }
                     }
                 });
 
@@ -2123,11 +2129,23 @@
             const resultArea = document.getElementById('wheel-result-area');
             if (!resultArea || !winner) return;
 
+            const cleanTtsWinner = (winner.eng || '').replace(/\.\.\./g, '').replace(/\s+/g, ' ').trim();
+            let formClass = 'formality-neutral';
+            const lowerForm = (winner.formality || '').toLowerCase();
+            if (lowerForm.includes('casual')) formClass = 'formality-casual';
+            else if (lowerForm.includes('formal') || lowerForm.includes('polite')) formClass = 'formality-formal';
+
             let html = '<div style="font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: #b45309; margin-bottom: 4px;">🎯 Landed Expression</div>';
             html += '<div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">';
             html += '<span style="font-size: 1.5rem; font-weight: 900; color: var(--text-dark);">' + winner.eng + '</span>';
-            html += '<button class="audio-btn tts-btn" data-tts="' + prepareAudioText(winner.eng) + '" style="font-size: 1.3rem;">🔊</button>';
+            html += '<button class="audio-btn tts-btn" data-tts="' + prepareAudioText(cleanTtsWinner) + '" style="font-size: 1.3rem;">🔊</button>';
             html += '</div>';
+            if (winner.linking || winner.formality) {
+                html += '<div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px;">';
+                if (winner.linking) html += '<span class="vocab-formality formality-business" style="margin-top: 0;">🔗 ' + winner.linking + '</span>';
+                if (winner.formality) html += '<span class="vocab-formality ' + formClass + '" style="margin-top: 0;">' + winner.formality + '</span>';
+                html += '</div>';
+            }
             html += '<p style="margin: 10px 0 8px 0; font-weight: 700; color: var(--primary); font-size: 1rem;">👉 Task: Make an example sentence using "' + winner.cleanEng + '"!</p>';
             html += '<p class="jpn-text" style="margin: 0 0 10px 0; font-size: 0.88rem; color: var(--text-light);">この表現を使って例文を1つ作ってみましょう！</p>';
 
@@ -2764,13 +2782,29 @@
             if (data.transitionalExpressions.length > 0) {
                 html += '<ul style="list-style: none; padding-left: 0; margin: 0;">';
                 data.transitionalExpressions.forEach(exp => {
-                    html += '<li style="padding: 10px 0; border-bottom: 1px dashed var(--border);">';
-                    html += '<div style="display: flex; justify-content: space-between; align-items: center;">';
-                    html += '<div><strong>' + exp.eng + '</strong> <span class="jpn-text" style="font-size: 0.85rem; color: var(--text-light);">(' + exp.jpn + ')</span></div>';
-                    html += '<button class="audio-btn tts-btn" data-tts="' + prepareAudioText(exp.eng) + '" style="padding:2px; font-size:0.95rem;">🔊</button>';
+                    const cleanTtsSum = (exp.eng || '').replace(/\.\.\./g, '').replace(/\s+/g, ' ').trim();
+                    let formClass = 'formality-neutral';
+                    const lowerForm = (exp.formality || '').toLowerCase();
+                    if (lowerForm.includes('casual')) formClass = 'formality-casual';
+                    else if (lowerForm.includes('formal') || lowerForm.includes('polite')) formClass = 'formality-formal';
+
+                    html += '<li style="padding: 12px 0; border-bottom: 1px dashed var(--border);">';
+                    html += '<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;">';
+                    html += '<div><strong>' + exp.eng + '</strong> <span class="jpn-text" style="font-size: 0.85rem; color: var(--text-light);">(' + exp.jpn + ')</span>';
+                    if (exp.linking || exp.formality) {
+                        html += '<div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 5px;">';
+                        if (exp.linking) html += '<span class="vocab-formality formality-business" style="margin-top: 0;">🔗 ' + exp.linking + '</span>';
+                        if (exp.formality) html += '<span class="vocab-formality ' + formClass + '" style="margin-top: 0;">' + exp.formality + '</span>';
+                        html += '</div>';
+                    }
+                    html += '</div>';
+                    html += '<button class="audio-btn tts-btn" data-tts="' + prepareAudioText(cleanTtsSum) + '" style="padding:2px; font-size:0.95rem;">🔊</button>';
                     html += '</div>';
                     if (exp.exampleEng) {
-                        html += '<div style="font-size: 0.9rem; color: var(--text-dark); margin-top: 4px; font-style: italic;">"' + exp.exampleEng + '"</div>';
+                        html += '<div style="font-size: 0.92rem; color: var(--text-dark); margin-top: 6px; font-style: italic;">"' + exp.exampleEng + '"</div>';
+                        if (exp.exampleJpn) {
+                            html += '<div class="jpn-text" style="font-size: 0.84rem; color: var(--text-light); margin-top: 2px;">' + exp.exampleJpn + '</div>';
+                        }
                     }
                     html += '</li>';
                 });
@@ -3229,26 +3263,74 @@
                     html += '</ul></div>';
 
                     // Column 3: Transitional Expressions / Grammar Explanations (Answer Questions Theme - Green, Top-Aligned)
+                    const transCatMeta = (typeof getTransitionCategoryForLesson === 'function')
+                        ? getTransitionCategoryForLesson(lesson.id)
+                        : null;
+                    let opExp = (typeof getTransitionsForLesson === 'function')
+                        ? getTransitionsForLesson(lesson.id)
+                        : (lesson.expressions || []);
+                    opExp = opExp.slice(0, 7);
+
                     html += '<div class="section-card" style="margin-bottom: 0; min-width: 0; height: 100%; background: #f0fdf4; border: 1px solid #bbf7d0; display: flex; flex-direction: column; justify-content: flex-start;">';
                     html += '<h3 style="color: #15803d; border-left-color: #22c55e;">Transitional Expressions</h3>';
+                    if (transCatMeta) {
+                        html += '<div style="margin-top: -6px; margin-bottom: 8px; font-size: 0.9rem; font-weight: 700; color: #15803d;">📂 ' + transCatMeta.category + ' <span class="jpn-text" style="font-weight: normal; color: var(--text-light);">(' + transCatMeta.categoryJpn + ')</span></div>';
+                    }
                     html += '<p style="color: #166534; font-weight: 700; margin-top: 0; margin-bottom: 4px; font-size: 0.95rem;">Use this content to answer questions</p>';
                     html += '<p class="jpn-text" style="color: var(--text-light); margin-top: 0; font-size: 0.85rem;">質問に答える際にこの内容を使用してください。</p>';
                     html += '<div class="expression-box" style="margin-top: 15px; background: white; border-color: #bbf7d0;">';
                     html += '<ul style="padding-left: 0; list-style: none; margin: 0;">';
-                    let opExp = lesson.expressions || [];
+
                     for (let i = 0; i < opExp.length; i++) {
                         let exp = opExp[i];
                         const expId = `expression-box-${i}`;
-                        html += '<li id="' + expId + '" style="margin-bottom: 12px; font-size: 1.05rem; display: flex; gap: 10px; align-items: flex-start;">';
+
+                        let formClass = 'formality-neutral';
+                        const lowerForm = (exp.formality || '').toLowerCase();
+                        if (lowerForm.includes('casual')) formClass = 'formality-casual';
+                        else if (lowerForm.includes('formal') || lowerForm.includes('polite')) formClass = 'formality-formal';
+
+                        const cleanTtsExpr = (exp.eng || '').replace(/\.\.\./g, '').replace(/\s+/g, ' ').trim();
+
+                        html += '<li id="' + expId + '" style="margin-bottom: 14px; padding-bottom: 12px; border-bottom: ' + (i < opExp.length - 1 ? '1px dashed #bbf7d0' : 'none') + '; font-size: 1.02rem; display: flex; gap: 10px; align-items: flex-start;">';
                         html += '<input type="checkbox" onchange="toggleComplete(this, \'' + expId + '\')">';
                         html += '<div style="width: 100%;">';
-                        html += '<strong>' + exp.eng + '</strong><br><span class="jpn-text" style="font-size:0.85rem; color:var(--text-light);">' + exp.jpn + '</span>';
+
+                        // English / Japanese + Audio
+                        html += '<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 6px;">';
+                        html += '<div><strong>' + exp.eng + '</strong>';
+                        if (exp.jpn) {
+                            html += '<span class="jpn-text" style="display: block; font-size: 0.85rem; color: var(--text-light); margin-top: 2px;">' + exp.jpn + '</span>';
+                        }
+                        html += '</div>';
+                        html += '<button class="audio-btn tts-btn" data-tts="' + prepareAudioText(cleanTtsExpr) + '" style="font-size: 0.95rem; padding: 2px;">🔊</button>';
+                        html += '</div>';
+
+                        // Linking / Formality badges
+                        if (exp.linking || exp.formality) {
+                            html += '<div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px;">';
+                            if (exp.linking) {
+                                html += '<span class="vocab-formality formality-business" style="margin-top: 0;">🔗 ' + exp.linking + '</span>';
+                            }
+                            if (exp.formality) {
+                                html += '<span class="vocab-formality ' + formClass + '" style="margin-top: 0;">' + exp.formality + '</span>';
+                            }
+                            html += '</div>';
+                        }
+
+                        // English example sentence / Japanese example sentence
                         if (exp.exampleEng) {
-                            html += '<div style="margin-top: 6px;">';
-                            html += '<button onclick="toggleElement(\'expr-ex-' + lesson.id + '-' + i + '\')" class="action-btn" style="padding: 4px 10px; font-size: 0.85rem; margin-top: 2px; background: var(--primary-light);">View example</button>';
-                            html += '<div id="expr-ex-' + lesson.id + '-' + i + '" style="display: none; margin-top: 10px; padding: 12px; background: #f8fafc; border-radius: 6px; border: 1px dashed var(--border);">';
-                            html += '<p style="margin: 0 0 5px 0; font-size: 0.95rem;">' + exp.exampleEng + '</p>';
-                            html += '<p class="jpn-text" style="margin: 0; font-size: 0.85rem; color: var(--text-light);">' + exp.exampleJpn + '</p></div></div>';
+                            html += '<div style="margin-top: 8px;">';
+                            html += '<button onclick="toggleElement(\'expr-ex-' + lesson.id + '-' + i + '\')" class="action-btn" style="padding: 4px 10px; font-size: 0.82rem; margin-top: 2px; background: var(--primary-light);">View example</button>';
+                            html += '<div id="expr-ex-' + lesson.id + '-' + i + '" style="display: none; margin-top: 8px; padding: 10px 12px; background: #f8fafc; border-radius: 6px; border: 1px dashed var(--border);">';
+                            html += '<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 6px;">';
+                            html += '<p style="margin: 0 0 4px 0; font-size: 0.92rem; font-weight: 500; color: var(--text-dark);">' + exp.exampleEng + '</p>';
+                            html += '<button class="audio-btn tts-btn" data-tts="' + prepareAudioText(exp.exampleEng) + '" style="font-size: 0.85rem; padding: 2px;">🔊</button>';
+                            html += '</div>';
+                            if (exp.exampleJpn) {
+                                html += '<p class="jpn-text" style="margin: 0; font-size: 0.83rem; color: var(--text-light);">' + exp.exampleJpn + '</p>';
+                            }
+                            html += '</div></div>';
                         }
                         html += '</div></li>';
                     }
